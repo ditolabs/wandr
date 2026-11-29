@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wandr — Eksplorasi Destinasi Banyuwangi</title>
+  <meta name="description" content="Temukan keindahan Sunrise of Java dengan kurasi destinasi visual mewah, terhubung langsung ke pembuat itinerary otomatis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── PINTEREST WARM SAND & FOREST LINEN DESIGN SYSTEM ── */
+    :root {
+      --bg:           #F7F2E9;
+      --surface:      #FFFDF9;
+      --surface-card: #FFFFFF;
+      --forest-dark:  #1C251E;
+      --forest-deep:  #121A14;
+      --gold-accent:  #DCA564;
+      --gold-dark:    #C58E4B;
+      --gold-glow:    rgba(220, 165, 100, 0.25);
+      --sand-pill:    #EFE8DC;
+      --sand-border:  #E4DCD0;
+      --text:         #1C251E;
+      --text-muted:   #7A756D;
+      --radius-card:  26px;
+      --radius-pill:  9999px;
+      --shadow-sm:    0 4px 14px rgba(40, 30, 15, 0.04);
+      --shadow-md:    0 10px 28px rgba(40, 30, 15, 0.08);
+      --shadow-lg:    0 16px 44px rgba(30, 25, 15, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 110px; /* Ruang aman agar floating dock tidak pernah menutupi konten */
+    }
+
+    #appContainer {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP HEADER & GREETING BAR ── */
+    .top-header {
+      padding: 18px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .user-profile-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      color: var(--gold-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(28, 37, 30, 0.15);
+      border: 2px solid var(--surface);
+    }
+    .greeting-text-box h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .greeting-text-box p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .top-badge-wandr {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      color: var(--forest-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .top-badge-wandr:hover {
+      border-color: var(--gold-accent);
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-section {
+      padding: 6px 20px 14px;
+    }
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--gold-accent);
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+    .search-box span.search-icon {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--forest-dark);
+    }
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* ── CATEGORY PILLS BAR ── */
+    .category-pills-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 20px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-pills-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill-btn {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--sand-pill);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-pill-btn.active, .cat-pill-btn:hover {
+      background: var(--forest-dark);
+      color: var(--surface);
+      box-shadow: 0 4px 14px rgba(28, 37, 30, 0.2);
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-title-row {
+      padding: 6px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .section-title-row h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      letter-spacing: -0.01em;
+    }
+    .section-title-row span.sub-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      cursor: pointer;
+    }
+
+    /* ── HERO DESTINATION CAROUSEL (PICTURE 1 STYLE) ── */
+    .hero-carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 4px 20px 22px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-carousel::-webkit-scrollbar { display: none; }
+
+    .hero-card {
+      flex: 0 0 270px;
+      height: 380px;
+      scroll-snap-align: center;
+      border-radius: var(--radius-card);
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-card);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hero-card:active {
+      transform: scale(0.98);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-card:hover img {
+      transform: scale(1.05);
+    }
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 35%, rgba(18,26,20,0.92) 85%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      color: #fff;
+    }
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .frosted-badge {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .bookmark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .bookmark-btn.saved {
+      background: var(--gold-accent);
+      color: var(--forest-dark);
+      border-color: var(--gold-accent);
+    }
+    .card-bottom-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFDF9;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .card-location {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .card-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+    .card-action-pill {
+      background: var(--gold-accent);
+      color: var(--forest-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(220, 165, 100, 0.3);
+    }
+
+    /* ── QUICK EXPLORE GRID (2 COLUMNS) ── */
+    .grid-section {
+      padding: 0 20px 24px;
+    }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid-card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .grid-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-accent);
+    }
+    .grid-card-thumb {
+      height: 130px;
+      width: 100%;
+      position: relative;
+    }
+    .grid-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .grid-thumb-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(28, 37, 30, 0.75);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .grid-card-content {
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .grid-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      line-height: 1.3;
+    }
+    .grid-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .grid-card-price {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    /* ── CTA BANNER TO PLANNER ── */
+    .planner-banner {
+      margin: 0 20px 24px;
+      background: linear-gradient(135deg, var(--forest-dark) 0%, #2A3B2F 100%);
+      color: #fff;
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .planner-banner::after {
+      content: "✈️";
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: 58px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .planner-banner h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFDF9;
+      line-height: 1.25;
+    }
+    .planner-banner p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.45;
+    }
+    .banner-cta-btn {
+      align-self: flex-start;
+      background: var(--gold-accent);
+      color: var(--forest-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 16px rgba(220, 165, 100, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .banner-cta-btn:hover {
+      background: #E5B371;
+      transform: translateY(-2px);
+    }
+
+    /* ── DETAIL DRAWER MODAL (PICTURE 1 DETAIL VIEW) ── */
+    #detailDrawer {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(18, 26, 20, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    #detailDrawer.show {
+      display: flex;
+    }
+    .drawer-content {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: var(--surface);
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      overflow-y: auto;
+      padding-bottom: 24px;
+      animation: slideUpDrawer 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUpDrawer {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .drawer-hero-img-box {
+      width: 100%;
+      height: 250px;
+      position: relative;
+    }
+    .drawer-hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .drawer-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(255,253,249,1) 98%);
+      display: flex;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .drawer-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid var(--sand-border);
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .drawer-body {
+      padding: 12px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .drawer-title-row h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      letter-spacing: -0.02em;
+    }
+    .drawer-rating-pill {
+      background: var(--sand-pill);
+      color: var(--forest-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .drawer-location-tag {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .drawer-desc {
+      font-size: 13px;
+      color: #344036;
+      line-height: 1.6;
+    }
+    .drawer-highlights {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drawer-hl-chip {
+      background: var(--sand-pill);
+      color: var(--forest-dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+    .drawer-footer-action {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--sand-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-price-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-price-info span.lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .drawer-price-info span.val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+    .drawer-plan-btn {
+      background: var(--gold-accent);
+      color: var(--forest-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      box-shadow: 0 4px 18px var(--gold-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── PINTEREST FLOATING DOCK (ERGONOMIC BOTTOM NAV) ── */
+    #floatingDock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(220, 165, 100, 0.35);
+      box-shadow: 0 12px 36px rgba(40, 30, 15, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 90vw;
+    }
+    .dock-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .dock-link .dock-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+    .dock-link.active, .dock-link:hover {
+      color: var(--forest-dark);
+    }
+    .dock-link.active .dock-icon {
+      color: var(--gold-accent);
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="appContainer">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="user-profile-wrap">
+        <div class="user-avatar">W</div>
+        <div class="greeting-text-box">
+          <h1>Eksplorasi Banyuwangi</h1>
+          <p>Temukan destinasi impianmu</p>
+        </div>
+      </div>
+      <a href="index.html" class="top-badge-wandr" title="Buka Pembuat Itinerary">
+        <span>📑 Buat Jadwal</span>
+      </a>
+    </header>
+
+    <!-- Search Box -->
+    <section class="search-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari Ijen, Baluran, Pulau Merah..." oninput="onSearchDestinations(this.value)">
+      </div>
+    </section>
+
+    <!-- Category Pills -->
+    <nav class="category-pills-bar" aria-label="Kategori Wisata">
+      <button class="cat-pill-btn active" onclick="filterCategory('all', this)">✨ Semua Rekomendasi</button>
+      <button class="cat-pill-btn" onclick="filterCategory('kawah', this)">🌋 Kawah & Gunung</button>
+      <button class="cat-pill-btn" onclick="filterCategory('pantai', this)">🌊 Pantai & Laut</button>
+      <button class="cat-pill-btn" onclick="filterCategory('hutan', this)">🌲 Hutan & Alam</button>
+      <button class="cat-pill-btn" onclick="filterCategory('kuliner', this)">☕ Budaya & Kuliner</button>
+    </nav>
+
+    <!-- Section Title: Rekomendasi Utama -->
+    <div class="section-title-row">
+      <h2>Destinasi Unggulan</h2>
+      <span class="sub-link" onclick="document.getElementById('destGridContainer').scrollIntoView({behavior:'smooth'})">Lihat Semua ↓</span>
+    </div>
+
+    <!-- Hero Carousel (Picture 1 Luxury Card Showcase) -->
+    <div class="hero-carousel" id="heroCarousel">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Planner Banner CTA -->
+    <div class="planner-banner">
+      <h3>Siap Menjelajahi Banyuwangi?</h3>
+      <p>Susun jadwal perjalanan otomatis lengkap dengan rekomendasi kereta api, efisiensi waktu, dan tiket resmi.</p>
+      <a href="index.html" class="banner-cta-btn">
+        <span>Buka Generator Itinerary</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Section Title: Koleksi Lengkap -->
+    <div class="section-title-row">
+      <h2>Koleksi Wisata & Spot Foto</h2>
+      <span class="sub-link" style="color:var(--text-muted); cursor:default;">Banyuwangi & Sekitarnya</span>
+    </div>
+
+    <!-- 2-Column Pinterest Grid -->
+    <section class="grid-section">
+      <div class="dest-grid" id="destGridContainer">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Detail Drawer Modal (Picture 1 Detail View) -->
+  <div id="detailDrawer" onclick="closeDrawerOnBackdrop(event)">
+    <div class="drawer-content" id="drawerContent">
+      <div class="drawer-hero-img-box">
+        <img id="drawerImg" src="" alt="Destinasi">
+        <div class="drawer-hero-overlay">
+          <button class="drawer-circle-btn" onclick="closeDetailDrawer()">←</button>
+          <button class="drawer-circle-btn" id="drawerBookmarkBtn" onclick="toggleDrawerBookmark()">♥</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-title-row">
+          <div>
+            <h2 id="drawerTitle">Kawah Ijen</h2>
+            <div class="drawer-location-tag" id="drawerLocation">📍 Licin, Banyuwangi</div>
+          </div>
+          <span class="drawer-rating-pill" id="drawerRating">★ 4.9</span>
+        </div>
+        <p class="drawer-desc" id="drawerDesc">
+          Deskripsi lengkap destinasi wisata Banyuwangi.
+        </p>
+        <div class="drawer-highlights" id="drawerHighlights">
+          <!-- Chips -->
+        </div>
+        <div class="drawer-footer-action">
+          <div class="drawer-price-info">
+            <span class="lbl">Estimasi Tiket</span>
+            <span class="val" id="drawerPrice">Rp150.000 / org</span>
+          </div>
+          <a href="index.html" class="drawer-plan-btn" id="drawerPlanBtn">
+            <span>Rencanakan Jadwal</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Navigation Dock -->
+  <nav id="floatingDock" aria-label="Navigasi Bawah">
+    <a href="explore.html" class="dock-link active">
+      <span class="dock-icon">🏝️</span>
+      <span>Jelajah</span>
+    </a>
+    <a href="index.html" class="dock-link">
+      <span class="dock-icon">📑</span>
+      <span>Itinerary</span>
+    </a>
+    <a href="route3d.html" class="dock-link">
+      <span class="dock-icon">🗺️</span>
+      <span>Rute 3D</span>
+    </a>
+    <a href="reel_player.html" class="dock-link">
+      <span class="dock-icon">🎬</span>
+      <span>Reels</span>
+    </a>
+    <a href="rpg.html" class="dock-link">
+      <span class="dock-icon">⚔️</span>
+      <span>Peta RPG</span>
+    </a>
+  </nav>
+
+  <script>
+    // ── DATA DESTINASI BANYUWANGI WANDR (CURATED & AUTHENTIC) ──
+    const BANYUWANGI_DESTINATIONS = [
+      {
+        id: "ijen",
+        title: "Kawah Ijen & Blue Fire",
+        category: "kawah",
+        location: "Kec. Licin, Banyuwangi",
+        rating: "★ 4.9",
+        badge: "UNESCO Global Geopark",
+        price: "Rp150.000 / org",
+        priceVal: 150000,
+        img: "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?w=900&q=80",
+        desc: "Danau kawah asam terbesar di dunia dengan fenomena api biru (Blue Fire) legendaris yang hanya ada dua di dunia. Pendakian malam hari menyajikan pemandangan matahari terbit spektakuler di bibir kawah belerang.",
+        highlights: ["Fenomena Api Biru", "Danau Toska", "Sunrise Viewpoint", "Sewa Masker Gas"]
+      },
+      {
+        id: "baluran",
+        title: "Savana Bekol Baluran",
+        category: "pantai",
+        location: "Banyuputih, Situbondo-Banyuwangi",
+        rating: "★ 4.9",
+        badge: "Africa van Java",
+        price: "Rp50.000 / org",
+        priceVal: 50000,
+        img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=900&q=80",
+        desc: "Padang savana alami seluas puluhan ribu hektar dengan latar megah Gunung Baluran. Habitat alami banteng liar Jawa, rusa timor, merak hijau, dan deretan pohon akasia eksotis.",
+        highlights: ["Menara Pandang Bekol", "Pantai Bama Mangrove", "Safari Fauna Liar", "Spot Fotografi"]
+      },
+      {
+        id: "djawatan",
+        title: "De Djawatan Benculuk",
+        category: "hutan",
+        location: "Kec. Cluring, Banyuwangi",
+        rating: "★ 4.8",
+        badge: "Hutan Trembesi Magis",
+        price: "Rp25.000 / org",
+        priceVal: 25000,
+        img: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=80",
+        desc: "Hutan lindung dengan ratusan pohon trembesi raksasa berusia ratusan tahun yang diselimuti tanaman epifit menjuntai, menciptakan atmosfer magis mirip hutan Fangorn di film Lord of the Rings.",
+        highlights: ["Pohon Raksasa Abad 19", "Atmosfer Lord of the Rings", "Rumah Pohon", "Keliling Delman"]
+      },
+      {
+        id: "pulau_merah",
+        title: "Pantai Pulau Merah",
+        category: "pantai",
+        location: "Kec. Pesanggaran, Banyuwangi",
+        rating: "★ 4.8",
+        badge: "Golden Sunset & Surfing",
+        price: "Rp20.000 / org",
+        priceVal: 20000,
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+        desc: "Pantai berpasir putih kemerahan dengan bukit ikonik di lepas pantai yang menyerupai stupa. Terkenal secara internasional untuk selancar ombak pantai dan panorama matahari terbenam paling memukau di Jawa Timur.",
+        highlights: ["Pemandangan Bukit Merah", "Ombak Surfing Ramah", "Sunset Bar & Cafe", "Bisa Jalan Kaki Saat Surut"]
+      },
+      {
+        id: "sukamade",
+        title: "Pantai Penyu Sukamade",
+        category: "pantai",
+        location: "TN Meru Betiri, Banyuwangi",
+        rating: "★ 4.9",
+        badge: "Konservasi Penyu Langka",
+        price: "Rp100.000 / org",
+        priceVal: 100000,
+        img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900&q=80",
+        desc: "Petualangan hutan belantara menembus sungai dengan mobil 4x4 untuk menyaksikan penyu raksasa bertelur di pesisir selatan dan pelepasan tukik ke Samudra Hindia.",
+        highlights: ["Safari Jeep 4x4", "Observasi Penyu Malam", "Pelepasan Tukik", "Hutan Tropis Asri"]
+      },
+      {
+        id: "kemiren",
+        title: "Desa Adat Kemiren",
+        category: "kuliner",
+        location: "Kec. Glagah, Banyuwangi",
+        rating: "★ 4.8",
+        badge: "Suku Asli Osing",
+        price: "Rp35.000 / org",
+        priceVal: 35000,
+        img: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=900&q=80",
+        desc: "Pusat kebudayaan suku asli Osing Banyuwangi. Tempat mencicipi tradisi sangrai kopi Kopai Osing, makan bersama Pecel Pitik tradisional, dan alunan musik lesung Gedhogan.",
+        highlights: ["Kopai Osing Asli", "Kuliner Pecel Pitik", "Tradisi Barong Ider Bumi", "Rumah Adat Khas"]
+      },
+      {
+        id: "bangsring",
+        title: "Bangsring Underwater",
+        category: "pantai",
+        location: "Kec. Wongsorejo, Banyuwangi",
+        rating: "★ 4.7",
+        badge: "Konservasi Terumbu Karang",
+        price: "Rp30.000 / org",
+        priceVal: 30000,
+        img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=900&q=80",
+        desc: "Kawasan ekowisata berbasis komunitas nelayan lokal dengan rumah apung, snorkeling bersama hiu jinak di keramba konservasi, dan hamparan terumbu karang yang terjaga.",
+        highlights: ["Rumah Apung Snorkeling", "Klinik Hiu Konservasi", "Kano & Paddle", "Transplantasi Karang"]
+      },
+      {
+        id: "jagir",
+        title: "Air Terjun Jagir",
+        category: "hutan",
+        location: "Desa Kampung Anyar, Glagah",
+        rating: "★ 4.7",
+        badge: "Air Terjun Kembar Bersaudara",
+        price: "Rp15.000 / org",
+        priceVal: 15000,
+        img: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=900&q=80",
+        desc: "Gemuruh air terjun kembar alami yang mengalir dari sumber mata air pegunungan Ijen, dikelilingi tebing hijau rimbun dan kolam alami yang menyegarkan.",
+        highlights: ["Kolam Renang Alami", "Tiga Sumber Aliran", "Spot Foto Tebing", "Akses Jalan Dekat"]
+      }
+    ];
+
+    let currentFilter = 'all';
+    let savedBookmarks = JSON.parse(localStorage.getItem('wandr_bookmarks') || '[]');
+    let activeDrawerItem = null;
+
+    // ── RENDER HERO CAROUSEL ──
+    function renderHeroCarousel(items) {
+      const container = document.getElementById('heroCarousel');
+      if (!container) return;
+
+      container.innerHTML = items.slice(0, 5).map(item => {
+        const isSaved = savedBookmarks.includes(item.id);
+        return `
+          <div class="hero-card" onclick="openDetailDrawer('${item.id}')">
+            <img src="${item.img}" alt="${item.title}" loading="lazy">
+            <div class="hero-card-overlay">
+              <div class="card-top-bar">
+                <span class="frosted-badge">${item.rating} · ${item.badge}</span>
+                <button class="bookmark-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${item.id}', event)">♥</button>
+              </div>
+              <div class="card-bottom-info">
+                <div class="card-title">${item.title}</div>
+                <div class="card-location">📍 ${item.location}</div>
+                <div class="card-meta-row">
+                  <span class="card-price">${item.price}</span>
+                  <span class="card-action-pill">Eksplorasi →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── RENDER 2-COLUMN GRID ──
+    function renderGrid(items) {
+      const container = document.getElementById('destGridContainer');
+      if (!container) return;
+
+      container.innerHTML = items.map(item => {
+        return `
+          <div class="grid-card" onclick="openDetailDrawer('${item.id}')">
+            <div class="grid-card-thumb">
+              <img src="${item.img}" alt="${item.title}" loading="lazy">
+              <span class="grid-thumb-badge">${item.rating}</span>
+            </div>
+            <div class="grid-card-content">
+              <div class="grid-card-title">${item.title}</div>
+              <div class="grid-card-sub">📍 ${item.location.split(',')[0]}</div>
+              <div class="grid-card-price">${item.price}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── FILTER CATEGORY ──
+    function filterCategory(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const filtered = cat === 'all' 
+        ? BANYUWANGI_DESTINATIONS 
+        : BANYUWANGI_DESTINATIONS.filter(d => d.category === cat);
+
+      renderHeroCarousel(filtered);
+      renderGrid(filtered);
+    }
+
+    // ── SEARCH FILTER ──
+    function onSearchDestinations(query) {
+      const q = query.trim().toLowerCase();
+      const filtered = BANYUWANGI_DESTINATIONS.filter(d => 
+        d.title.toLowerCase().includes(q) || 
+        d.location.toLowerCase().includes(q) ||
+        d.desc.toLowerCase().includes(q)
+      );
+      renderHeroCarousel(filtered);
+      renderGrid(filtered);
+    }
+
+    // ── BOOKMARK TOGGLE ──
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      if (savedBookmarks.includes(id)) {
+        savedBookmarks = savedBookmarks.filter(item => item !== id);
+      } else {
+        savedBookmarks.push(id);
+      }
+      localStorage.setItem('wandr_bookmarks', JSON.stringify(savedBookmarks));
+      filterCategory(currentFilter, null);
+    }
+
+    // ── DETAIL DRAWER (MODAL) ──
+    function openDetailDrawer(id) {
+      const item = BANYUWANGI_DESTINATIONS.find(d => d.id === id);
+      if (!item) return;
+      activeDrawerItem = item;
+
+      document.getElementById('drawerImg').src = item.img;
+      document.getElementById('drawerTitle').textContent = item.title;
+      document.getElementById('drawerLocation').textContent = '📍 ' + item.location;
+      document.getElementById('drawerRating').textContent = item.rating + ' · ' + item.badge;
+      document.getElementById('drawerDesc').textContent = item.desc;
+      document.getElementById('drawerPrice').textContent = item.price;
+      
+      const hlContainer = document.getElementById('drawerHighlights');
+      hlContainer.innerHTML = item.highlights.map(h => `<span class="drawer-hl-chip">✓ ${h}</span>`).join('');
+
+      const bookmarkBtn = document.getElementById('drawerBookmarkBtn');
+      if (savedBookmarks.includes(item.id)) {
+        bookmarkBtn.style.background = 'var(--gold-accent)';
+        bookmarkBtn.style.color = 'var(--forest-dark)';
+      } else {
+        bookmarkBtn.style.background = 'rgba(255, 253, 249, 0.9)';
+        bookmarkBtn.style.color = 'var(--forest-dark)';
+      }
+
+      // Link tombol ke planner utama index.html
+      document.getElementById('drawerPlanBtn').href = `index.html?dest=${item.id}#step-1`;
+
+      document.getElementById('detailDrawer').classList.add('show');
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById('detailDrawer').classList.remove('show');
+    }
+
+    function closeDrawerOnBackdrop(event) {
+      if (event.target.id === 'detailDrawer') {
+        closeDetailDrawer();
+      }
+    }
+
+    function toggleDrawerBookmark() {
+      if (!activeDrawerItem) return;
+      toggleBookmark(activeDrawerItem.id, null);
+      openDetailDrawer(activeDrawerItem.id);
+    }
+
+    // Inisialisasi awal
+    filterCategory('all', null);
+  </script>
+</body>
+</html>
