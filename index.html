@@ -1423,6 +1423,313 @@
       display: none !important;
     }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WANDR WARM SAND & FOREST LINEN — COMPLETE WIZARD OVERHAUL (STEPS 1 - 5)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Force Global Canvas & Container */
+html, body {
+  background: #F7F2E9 !important;
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#app, #appContainer {
+  background: #F7F2E9 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  min-height: 100vh !important;
+  box-shadow: 0 0 40px rgba(40, 30, 15, 0.06) !important;
+  padding-bottom: 95px !important;
+  position: relative !important;
+}
+
+/* Header Rapi */
+#header, .top-header {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 16px 20px 12px !important;
+}
+#header h1, .brand-name {
+  color: #1C251E !important;
+  font-weight: 800 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.brand-pill, .badge-city {
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  font-weight: 700 !important;
+}
+
+/* Stepper Bar — Rounded Pill Modern (Menggantikan tab kotak kuning lawas) */
+#progress-area, .stepper-wrap, .step-tabs, .tabs {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 10px 16px 14px !important;
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+.tab-btn, .step-tab, .step-pill {
+  flex-shrink: 0 !important;
+  padding: 7px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  box-shadow: none !important;
+  text-transform: capitalize !important;
+  cursor: pointer !important;
+}
+.tab-btn.active, .step-tab.active, .step-pill.active {
+  background: #1C251E !important;
+  color: #FFFFFF !important;
+  border-color: #1C251E !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+.tab-btn.done, .step-tab.done, .step-pill.done {
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-color: #DCA564 !important;
+}
+
+/* Content & Step Cards */
+#content, .step-card, .card, .step-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px 16px 24px !important;
+}
+
+/* Step Headers & Titles */
+.step-title, h2.step-heading, .section-title {
+  color: #1C251E !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 4px !important;
+}
+.step-sub, .step-desc, .step-instruction {
+  color: #7A756D !important;
+  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 16px !important;
+}
+
+/* Search Bar di Step 1 */
+.search-dest-wrap, .search-wrap, .input-search-box {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 9999px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.search-dest-wrap input, .search-wrap input, input[type="text"] {
+  background: transparent !important;
+  border: none !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  width: 100% !important;
+  outline: none !important;
+}
+.search-dest-wrap input::placeholder, input::placeholder {
+  color: #9E9689 !important;
+}
+
+/* Grid & Cards Pemilihan Destinasi (Menggantikan kotak biru tua emoji) */
+.dest-grid, .grid-2col, .dest-list {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin-top: 10px !important;
+}
+.dest-card, .dest-item, .selectable-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  color: #1C251E !important;
+  min-height: 80px !important;
+}
+.dest-card:hover, .selectable-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #DCA564 !important;
+}
+.dest-card.selected, .selectable-card.selected, .dest-item.selected {
+  background: #FFFDF9 !important;
+  border-color: #DCA564 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.25) !important;
+  position: relative !important;
+}
+.dest-card.selected::after, .selectable-card.selected::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+.dest-card-title, .dest-name, .card-title {
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+}
+.dest-card-sub, .dest-cat, .card-meta {
+  color: #7A756D !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Kuliner Cards di Step 2 */
+.kuliner-grid, .food-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.kuliner-card, .food-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.kuliner-card.selected, .food-card.selected {
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.22) !important;
+}
+
+/* Step 3 & 4 (Form, Waktu, Durasi, Transportasi) */
+.form-group, .input-card, .time-picker-card, .durasi-card, .transport-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+label, .form-label {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+select, input[type="date"], input[type="time"] {
+  background: #EFE8DC !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 12px !important;
+  color: #1C251E !important;
+  padding: 10px 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Step 5 Hasil Itinerary Timeline */
+.timeline-item, .itinerary-day, .activity-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+.time-badge, .badge-time {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  border-radius: 9999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Bottom Action Bar (#nav) */
+#nav, .step-nav, .floating-actions {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background: rgba(255, 253, 249, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid #E4DCD0 !important;
+  padding: 12px 20px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  box-shadow: 0 -4px 16px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back, .btn-back, .btn-prev {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #E4DCD0 !important;
+  cursor: pointer !important;
+}
+#btn-next, .btn-next, .btn-primary, .btn-submit {
+  flex: 1 !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 13px 22px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.3) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next:disabled, .btn-next:disabled {
+  background: #E2D9CC !important;
+  color: #9E9689 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
 </style>
 
 
@@ -1810,6 +2117,313 @@
     body.step-0 #nav {
       display: none !important;
     }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WANDR WARM SAND & FOREST LINEN — COMPLETE WIZARD OVERHAUL (STEPS 1 - 5)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Force Global Canvas & Container */
+html, body {
+  background: #F7F2E9 !important;
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#app, #appContainer {
+  background: #F7F2E9 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  min-height: 100vh !important;
+  box-shadow: 0 0 40px rgba(40, 30, 15, 0.06) !important;
+  padding-bottom: 95px !important;
+  position: relative !important;
+}
+
+/* Header Rapi */
+#header, .top-header {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 16px 20px 12px !important;
+}
+#header h1, .brand-name {
+  color: #1C251E !important;
+  font-weight: 800 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.brand-pill, .badge-city {
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  font-weight: 700 !important;
+}
+
+/* Stepper Bar — Rounded Pill Modern (Menggantikan tab kotak kuning lawas) */
+#progress-area, .stepper-wrap, .step-tabs, .tabs {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 10px 16px 14px !important;
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+.tab-btn, .step-tab, .step-pill {
+  flex-shrink: 0 !important;
+  padding: 7px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  box-shadow: none !important;
+  text-transform: capitalize !important;
+  cursor: pointer !important;
+}
+.tab-btn.active, .step-tab.active, .step-pill.active {
+  background: #1C251E !important;
+  color: #FFFFFF !important;
+  border-color: #1C251E !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+.tab-btn.done, .step-tab.done, .step-pill.done {
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-color: #DCA564 !important;
+}
+
+/* Content & Step Cards */
+#content, .step-card, .card, .step-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px 16px 24px !important;
+}
+
+/* Step Headers & Titles */
+.step-title, h2.step-heading, .section-title {
+  color: #1C251E !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 4px !important;
+}
+.step-sub, .step-desc, .step-instruction {
+  color: #7A756D !important;
+  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 16px !important;
+}
+
+/* Search Bar di Step 1 */
+.search-dest-wrap, .search-wrap, .input-search-box {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 9999px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.search-dest-wrap input, .search-wrap input, input[type="text"] {
+  background: transparent !important;
+  border: none !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  width: 100% !important;
+  outline: none !important;
+}
+.search-dest-wrap input::placeholder, input::placeholder {
+  color: #9E9689 !important;
+}
+
+/* Grid & Cards Pemilihan Destinasi (Menggantikan kotak biru tua emoji) */
+.dest-grid, .grid-2col, .dest-list {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin-top: 10px !important;
+}
+.dest-card, .dest-item, .selectable-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  color: #1C251E !important;
+  min-height: 80px !important;
+}
+.dest-card:hover, .selectable-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #DCA564 !important;
+}
+.dest-card.selected, .selectable-card.selected, .dest-item.selected {
+  background: #FFFDF9 !important;
+  border-color: #DCA564 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.25) !important;
+  position: relative !important;
+}
+.dest-card.selected::after, .selectable-card.selected::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+.dest-card-title, .dest-name, .card-title {
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+}
+.dest-card-sub, .dest-cat, .card-meta {
+  color: #7A756D !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Kuliner Cards di Step 2 */
+.kuliner-grid, .food-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.kuliner-card, .food-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.kuliner-card.selected, .food-card.selected {
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.22) !important;
+}
+
+/* Step 3 & 4 (Form, Waktu, Durasi, Transportasi) */
+.form-group, .input-card, .time-picker-card, .durasi-card, .transport-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+label, .form-label {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+select, input[type="date"], input[type="time"] {
+  background: #EFE8DC !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 12px !important;
+  color: #1C251E !important;
+  padding: 10px 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Step 5 Hasil Itinerary Timeline */
+.timeline-item, .itinerary-day, .activity-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+.time-badge, .badge-time {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  border-radius: 9999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Bottom Action Bar (#nav) */
+#nav, .step-nav, .floating-actions {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background: rgba(255, 253, 249, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid #E4DCD0 !important;
+  padding: 12px 20px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  box-shadow: 0 -4px 16px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back, .btn-back, .btn-prev {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #E4DCD0 !important;
+  cursor: pointer !important;
+}
+#btn-next, .btn-next, .btn-primary, .btn-submit {
+  flex: 1 !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 13px 22px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.3) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next:disabled, .btn-next:disabled {
+  background: #E2D9CC !important;
+  color: #9E9689 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
 
 </style>
 
@@ -3968,6 +4582,313 @@ function buildPrintPage(it) {
       display: none !important;
     }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WANDR WARM SAND & FOREST LINEN — COMPLETE WIZARD OVERHAUL (STEPS 1 - 5)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Force Global Canvas & Container */
+html, body {
+  background: #F7F2E9 !important;
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#app, #appContainer {
+  background: #F7F2E9 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  min-height: 100vh !important;
+  box-shadow: 0 0 40px rgba(40, 30, 15, 0.06) !important;
+  padding-bottom: 95px !important;
+  position: relative !important;
+}
+
+/* Header Rapi */
+#header, .top-header {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 16px 20px 12px !important;
+}
+#header h1, .brand-name {
+  color: #1C251E !important;
+  font-weight: 800 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.brand-pill, .badge-city {
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  font-weight: 700 !important;
+}
+
+/* Stepper Bar — Rounded Pill Modern (Menggantikan tab kotak kuning lawas) */
+#progress-area, .stepper-wrap, .step-tabs, .tabs {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 10px 16px 14px !important;
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+.tab-btn, .step-tab, .step-pill {
+  flex-shrink: 0 !important;
+  padding: 7px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  box-shadow: none !important;
+  text-transform: capitalize !important;
+  cursor: pointer !important;
+}
+.tab-btn.active, .step-tab.active, .step-pill.active {
+  background: #1C251E !important;
+  color: #FFFFFF !important;
+  border-color: #1C251E !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+.tab-btn.done, .step-tab.done, .step-pill.done {
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-color: #DCA564 !important;
+}
+
+/* Content & Step Cards */
+#content, .step-card, .card, .step-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px 16px 24px !important;
+}
+
+/* Step Headers & Titles */
+.step-title, h2.step-heading, .section-title {
+  color: #1C251E !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 4px !important;
+}
+.step-sub, .step-desc, .step-instruction {
+  color: #7A756D !important;
+  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 16px !important;
+}
+
+/* Search Bar di Step 1 */
+.search-dest-wrap, .search-wrap, .input-search-box {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 9999px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.search-dest-wrap input, .search-wrap input, input[type="text"] {
+  background: transparent !important;
+  border: none !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  width: 100% !important;
+  outline: none !important;
+}
+.search-dest-wrap input::placeholder, input::placeholder {
+  color: #9E9689 !important;
+}
+
+/* Grid & Cards Pemilihan Destinasi (Menggantikan kotak biru tua emoji) */
+.dest-grid, .grid-2col, .dest-list {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin-top: 10px !important;
+}
+.dest-card, .dest-item, .selectable-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  color: #1C251E !important;
+  min-height: 80px !important;
+}
+.dest-card:hover, .selectable-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #DCA564 !important;
+}
+.dest-card.selected, .selectable-card.selected, .dest-item.selected {
+  background: #FFFDF9 !important;
+  border-color: #DCA564 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.25) !important;
+  position: relative !important;
+}
+.dest-card.selected::after, .selectable-card.selected::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+.dest-card-title, .dest-name, .card-title {
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+}
+.dest-card-sub, .dest-cat, .card-meta {
+  color: #7A756D !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Kuliner Cards di Step 2 */
+.kuliner-grid, .food-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.kuliner-card, .food-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.kuliner-card.selected, .food-card.selected {
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.22) !important;
+}
+
+/* Step 3 & 4 (Form, Waktu, Durasi, Transportasi) */
+.form-group, .input-card, .time-picker-card, .durasi-card, .transport-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+label, .form-label {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+select, input[type="date"], input[type="time"] {
+  background: #EFE8DC !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 12px !important;
+  color: #1C251E !important;
+  padding: 10px 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Step 5 Hasil Itinerary Timeline */
+.timeline-item, .itinerary-day, .activity-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+.time-badge, .badge-time {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  border-radius: 9999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Bottom Action Bar (#nav) */
+#nav, .step-nav, .floating-actions {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background: rgba(255, 253, 249, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid #E4DCD0 !important;
+  padding: 12px 20px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  box-shadow: 0 -4px 16px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back, .btn-back, .btn-prev {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #E4DCD0 !important;
+  cursor: pointer !important;
+}
+#btn-next, .btn-next, .btn-primary, .btn-submit {
+  flex: 1 !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 13px 22px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.3) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next:disabled, .btn-next:disabled {
+  background: #E2D9CC !important;
+  color: #9E9689 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
 </style>
 
 <!-- =====================================================================
@@ -4354,6 +5275,313 @@ function buildPrintPage(it) {
     body.step-0 #nav {
       display: none !important;
     }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WANDR WARM SAND & FOREST LINEN — COMPLETE WIZARD OVERHAUL (STEPS 1 - 5)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Force Global Canvas & Container */
+html, body {
+  background: #F7F2E9 !important;
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#app, #appContainer {
+  background: #F7F2E9 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  min-height: 100vh !important;
+  box-shadow: 0 0 40px rgba(40, 30, 15, 0.06) !important;
+  padding-bottom: 95px !important;
+  position: relative !important;
+}
+
+/* Header Rapi */
+#header, .top-header {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 16px 20px 12px !important;
+}
+#header h1, .brand-name {
+  color: #1C251E !important;
+  font-weight: 800 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.brand-pill, .badge-city {
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  font-weight: 700 !important;
+}
+
+/* Stepper Bar — Rounded Pill Modern (Menggantikan tab kotak kuning lawas) */
+#progress-area, .stepper-wrap, .step-tabs, .tabs {
+  background: #F7F2E9 !important;
+  border-bottom: 1px solid #E4DCD0 !important;
+  padding: 10px 16px 14px !important;
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+.tab-btn, .step-tab, .step-pill {
+  flex-shrink: 0 !important;
+  padding: 7px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: #EFE8DC !important;
+  color: #7A756D !important;
+  border: 1px solid #E4DCD0 !important;
+  box-shadow: none !important;
+  text-transform: capitalize !important;
+  cursor: pointer !important;
+}
+.tab-btn.active, .step-tab.active, .step-pill.active {
+  background: #1C251E !important;
+  color: #FFFFFF !important;
+  border-color: #1C251E !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+.tab-btn.done, .step-tab.done, .step-pill.done {
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-color: #DCA564 !important;
+}
+
+/* Content & Step Cards */
+#content, .step-card, .card, .step-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px 16px 24px !important;
+}
+
+/* Step Headers & Titles */
+.step-title, h2.step-heading, .section-title {
+  color: #1C251E !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 4px !important;
+}
+.step-sub, .step-desc, .step-instruction {
+  color: #7A756D !important;
+  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  margin-bottom: 16px !important;
+}
+
+/* Search Bar di Step 1 */
+.search-dest-wrap, .search-wrap, .input-search-box {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 9999px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.search-dest-wrap input, .search-wrap input, input[type="text"] {
+  background: transparent !important;
+  border: none !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  width: 100% !important;
+  outline: none !important;
+}
+.search-dest-wrap input::placeholder, input::placeholder {
+  color: #9E9689 !important;
+}
+
+/* Grid & Cards Pemilihan Destinasi (Menggantikan kotak biru tua emoji) */
+.dest-grid, .grid-2col, .dest-list {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin-top: 10px !important;
+}
+.dest-card, .dest-item, .selectable-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  color: #1C251E !important;
+  min-height: 80px !important;
+}
+.dest-card:hover, .selectable-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #DCA564 !important;
+}
+.dest-card.selected, .selectable-card.selected, .dest-item.selected {
+  background: #FFFDF9 !important;
+  border-color: #DCA564 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.25) !important;
+  position: relative !important;
+}
+.dest-card.selected::after, .selectable-card.selected::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+.dest-card-title, .dest-name, .card-title {
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+}
+.dest-card-sub, .dest-cat, .card-meta {
+  color: #7A756D !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Kuliner Cards di Step 2 */
+.kuliner-grid, .food-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.kuliner-card, .food-card {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+}
+.kuliner-card.selected, .food-card.selected {
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.22) !important;
+}
+
+/* Step 3 & 4 (Form, Waktu, Durasi, Transportasi) */
+.form-group, .input-card, .time-picker-card, .durasi-card, .transport-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+label, .form-label {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+select, input[type="date"], input[type="time"] {
+  background: #EFE8DC !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 12px !important;
+  color: #1C251E !important;
+  padding: 10px 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Step 5 Hasil Itinerary Timeline */
+.timeline-item, .itinerary-day, .activity-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E4DCD0 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.04) !important;
+  color: #1C251E !important;
+}
+.time-badge, .badge-time {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  border-radius: 9999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Bottom Action Bar (#nav) */
+#nav, .step-nav, .floating-actions {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background: rgba(255, 253, 249, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid #E4DCD0 !important;
+  padding: 12px 20px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  box-shadow: 0 -4px 16px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back, .btn-back, .btn-prev {
+  background: #EFE8DC !important;
+  color: #1C251E !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #E4DCD0 !important;
+  cursor: pointer !important;
+}
+#btn-next, .btn-next, .btn-primary, .btn-submit {
+  flex: 1 !important;
+  background: #DCA564 !important;
+  color: #1C251E !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 13px 22px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(220, 165, 100, 0.3) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next:disabled, .btn-next:disabled {
+  background: #E2D9CC !important;
+  color: #9E9689 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
 
 </style>
 
