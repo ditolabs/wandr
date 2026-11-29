@@ -12,45 +12,53 @@
   <style>
     /* ── TOKENS ────────────────────────────────────────────────────────────── */
     :root {
-      /* Brand — Warm terracotta (Deepseek) */
-      --primary:      #c0392b;
-      --primary-dark: #a93226;
-      --primary-light:#e74c3c;
-      --surface:      #ffffff;
-      --bg:           #f4f2ee;
-      --text:         #2d2d2d;
-      --text-muted:   #7f8c8d;
-      --border:       #e0dbd4;
-      --shadow:       0 2px 8px rgba(0,0,0,.06);
-      --shadow-lg:    0 8px 24px rgba(0,0,0,.08);
-      --radius:       12px;
+      /* Brand — Pinterest Warm Sand & Forest Linen Luxury Travel */
+      --primary:      #D7A866;
+      --primary-dark: #C28B45;
+      --primary-light:#E8C189;
+      --surface:      #FFFDF9;
+      --bg:           #F7F2E9;
+      --text:         #1C251E;
+      --text-muted:   #7C766D;
+      --border:       #E4DCD0;
+      --shadow:       0 6px 20px rgba(60, 45, 20, 0.05);
+      --shadow-lg:    0 14px 36px rgba(60, 45, 20, 0.09);
+      --radius:       24px;
 
-      /* Navy accent for result cards & activity colors */
+      /* Organic Forest Dark & Sand Accents */
+      --forest-dark:  #1C251E;
+      --forest-tint:  #263329;
+      --sand-pill:    #EFE8DC;
+      --sand-soft:    #FBF8F2;
+      --gold-accent:  #D7A866;
+      --gold-glow:    rgba(215, 168, 102, 0.25);
+
+      /* Navy accent for result cards & activity colors */ for result cards & activity colors */
       --navy:     #0F3460;
       --navy-2:   #16527a;
       --navy-lt:  #e8f0fa;
 
-      /* Compat aliases (for JS inline styles that still ref old tokens) */
-      --brand:    #c0392b;
-      --brand-2:  #a93226;
-      --brand-lt: rgba(192,57,43,.06);
-      --accent:   #c0392b;
-      --accent-lt:rgba(192,57,43,.06);
-      --ink:      #2d2d2d;
-      --ink-2:    #4a4a4a;
-      --ink-3:    #7f8c8d;
-      --ink-4:    #bdc3c7;
-      --paper:    #f4f2ee;
-      --paper-2:  #ede9e2;
-      --line:     #e0dbd4;
-      --white:    #ffffff;
-      --sh-sm:    0 2px 8px rgba(0,0,0,.06);
-      --sh-md:    0 4px 20px rgba(0,0,0,.08);
-      --sh-lg:    0 8px 32px rgba(0,0,0,.10);
-      --r-sm:     8px;
-      --r-md:     12px;
-      --r-lg:     16px;
-      --r-xl:     24px;
+      /* Compat aliases (Preserving 100% existing JS & template compatibility) */
+      --brand:    #D7A866;
+      --brand-2:  #C28B45;
+      --brand-lt: rgba(215, 168, 102, 0.12);
+      --accent:   #D7A866;
+      --accent-lt:rgba(215, 168, 102, 0.12);
+      --ink:      #1C251E;
+      --ink-2:    #344036;
+      --ink-3:    #7C766D;
+      --ink-4:    #B5ADA1;
+      --paper:    #F7F2E9;
+      --paper-2:  #EFE8DC;
+      --line:     #E4DCD0;
+      --white:    #FFFDF9;
+      --sh-sm:    0 4px 14px rgba(60, 45, 20, 0.04);
+      --sh-md:    0 8px 24px rgba(60, 45, 20, 0.07);
+      --sh-lg:    0 16px 40px rgba(60, 45, 20, 0.10);
+      --r-sm:     10px;
+      --r-md:     16px;
+      --r-lg:     24px;
+      --r-xl:     32px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1241,6 +1249,273 @@
     box-shadow: 0 4px 14px rgba(255, 94, 54, 0.4) !important;
   }
 
+
+/* ── PINTEREST WARM SAND & FOREST LINEN LUXURY UI ────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+#header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.03) !important;
+}
+
+.logo-icon {
+  background: var(--forest-dark) !important;
+  color: var(--gold-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--forest-dark) !important;
+}
+
+.logo-badge {
+  background: var(--sand-pill) !important;
+  color: var(--forest-dark) !important;
+  border: 1px solid rgba(215, 168, 102, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Category Pills Bar (Pinterest style) */
+.category-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills-scroll::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--sand-pill);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill.active, .cat-pill:hover {
+  background: var(--forest-dark);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2);
+}
+
+/* Hero Destination Cards Carousel */
+.hero-carousel-container {
+  padding: 10px 20px 18px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-carousel-container::-webkit-scrollbar { display: none; }
+
+.hero-dest-card {
+  flex: 0 0 260px;
+  height: 350px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 30, 15, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.hero-dest-card:active {
+  transform: scale(0.98);
+}
+.hero-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-dest-card:hover img {
+  transform: scale(1.04);
+}
+.hero-dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(18,25,20,0.85) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #fff;
+}
+.hero-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frosted-rating-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bookmark-btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+}
+.hero-info-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-title-main {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFDF9;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hero-sub-location {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.hero-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+.hero-action-pill {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Option Cards (Warm Sand Elevated Cards) */
+.opt-btn, .choice-card, .plan-card {
+  border-radius: 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.03) !important;
+  transition: all 0.22s ease !important;
+}
+.opt-btn:hover, .choice-card:hover {
+  border-color: var(--gold-accent) !important;
+  transform: translateY(-2px);
+}
+.opt-btn.active, .choice-card.selected {
+  border: 2px solid var(--gold-accent) !important;
+  background: rgba(215, 168, 102, 0.08) !important;
+  box-shadow: 0 6px 20px var(--gold-glow) !important;
+}
+
+/* Primary Action CTA Button (Pill Button Luxury) */
+.btn-cta-main, button[type="submit"], #btn-generate {
+  border-radius: 9999px !important;
+  background: var(--gold-accent) !important;
+  color: var(--forest-dark) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 14px 28px !important;
+  box-shadow: 0 8px 24px var(--gold-glow) !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.btn-cta-main:hover, #btn-generate:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 139, 69, 0.35) !important;
+}
+
+/* Floating Bottom Navigation Dock (Pinterest Dock) */
+#floatingBottomDock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(215, 168, 102, 0.3);
+  box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 90vw;
+}
+.dock-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.dock-nav-item .dock-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.dock-nav-item.active, .dock-nav-item:hover {
+  color: var(--forest-dark);
+}
+.dock-nav-item.active .dock-icon {
+  color: var(--gold-accent);
+  transform: scale(1.1);
+}
+
 </style>
   <!-- Export libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1538,6 +1813,273 @@
     font-weight: 800 !important;
     box-shadow: 0 4px 14px rgba(255, 94, 54, 0.4) !important;
   }
+
+
+/* ── PINTEREST WARM SAND & FOREST LINEN LUXURY UI ────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+#header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.03) !important;
+}
+
+.logo-icon {
+  background: var(--forest-dark) !important;
+  color: var(--gold-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--forest-dark) !important;
+}
+
+.logo-badge {
+  background: var(--sand-pill) !important;
+  color: var(--forest-dark) !important;
+  border: 1px solid rgba(215, 168, 102, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Category Pills Bar (Pinterest style) */
+.category-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills-scroll::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--sand-pill);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill.active, .cat-pill:hover {
+  background: var(--forest-dark);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2);
+}
+
+/* Hero Destination Cards Carousel */
+.hero-carousel-container {
+  padding: 10px 20px 18px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-carousel-container::-webkit-scrollbar { display: none; }
+
+.hero-dest-card {
+  flex: 0 0 260px;
+  height: 350px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 30, 15, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.hero-dest-card:active {
+  transform: scale(0.98);
+}
+.hero-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-dest-card:hover img {
+  transform: scale(1.04);
+}
+.hero-dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(18,25,20,0.85) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #fff;
+}
+.hero-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frosted-rating-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bookmark-btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+}
+.hero-info-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-title-main {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFDF9;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hero-sub-location {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.hero-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+.hero-action-pill {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Option Cards (Warm Sand Elevated Cards) */
+.opt-btn, .choice-card, .plan-card {
+  border-radius: 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.03) !important;
+  transition: all 0.22s ease !important;
+}
+.opt-btn:hover, .choice-card:hover {
+  border-color: var(--gold-accent) !important;
+  transform: translateY(-2px);
+}
+.opt-btn.active, .choice-card.selected {
+  border: 2px solid var(--gold-accent) !important;
+  background: rgba(215, 168, 102, 0.08) !important;
+  box-shadow: 0 6px 20px var(--gold-glow) !important;
+}
+
+/* Primary Action CTA Button (Pill Button Luxury) */
+.btn-cta-main, button[type="submit"], #btn-generate {
+  border-radius: 9999px !important;
+  background: var(--gold-accent) !important;
+  color: var(--forest-dark) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 14px 28px !important;
+  box-shadow: 0 8px 24px var(--gold-glow) !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.btn-cta-main:hover, #btn-generate:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 139, 69, 0.35) !important;
+}
+
+/* Floating Bottom Navigation Dock (Pinterest Dock) */
+#floatingBottomDock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(215, 168, 102, 0.3);
+  box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 90vw;
+}
+.dock-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.dock-nav-item .dock-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.dock-nav-item.active, .dock-nav-item:hover {
+  color: var(--forest-dark);
+}
+.dock-nav-item.active .dock-icon {
+  color: var(--gold-accent);
+  transform: scale(1.1);
+}
 
 </style>
 
@@ -1903,6 +2445,273 @@
     box-shadow: 0 4px 14px rgba(255, 94, 54, 0.4) !important;
   }
 
+
+/* ── PINTEREST WARM SAND & FOREST LINEN LUXURY UI ────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+#header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.03) !important;
+}
+
+.logo-icon {
+  background: var(--forest-dark) !important;
+  color: var(--gold-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--forest-dark) !important;
+}
+
+.logo-badge {
+  background: var(--sand-pill) !important;
+  color: var(--forest-dark) !important;
+  border: 1px solid rgba(215, 168, 102, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Category Pills Bar (Pinterest style) */
+.category-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills-scroll::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--sand-pill);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill.active, .cat-pill:hover {
+  background: var(--forest-dark);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2);
+}
+
+/* Hero Destination Cards Carousel */
+.hero-carousel-container {
+  padding: 10px 20px 18px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-carousel-container::-webkit-scrollbar { display: none; }
+
+.hero-dest-card {
+  flex: 0 0 260px;
+  height: 350px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 30, 15, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.hero-dest-card:active {
+  transform: scale(0.98);
+}
+.hero-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-dest-card:hover img {
+  transform: scale(1.04);
+}
+.hero-dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(18,25,20,0.85) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #fff;
+}
+.hero-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frosted-rating-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bookmark-btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+}
+.hero-info-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-title-main {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFDF9;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hero-sub-location {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.hero-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+.hero-action-pill {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Option Cards (Warm Sand Elevated Cards) */
+.opt-btn, .choice-card, .plan-card {
+  border-radius: 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.03) !important;
+  transition: all 0.22s ease !important;
+}
+.opt-btn:hover, .choice-card:hover {
+  border-color: var(--gold-accent) !important;
+  transform: translateY(-2px);
+}
+.opt-btn.active, .choice-card.selected {
+  border: 2px solid var(--gold-accent) !important;
+  background: rgba(215, 168, 102, 0.08) !important;
+  box-shadow: 0 6px 20px var(--gold-glow) !important;
+}
+
+/* Primary Action CTA Button (Pill Button Luxury) */
+.btn-cta-main, button[type="submit"], #btn-generate {
+  border-radius: 9999px !important;
+  background: var(--gold-accent) !important;
+  color: var(--forest-dark) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 14px 28px !important;
+  box-shadow: 0 8px 24px var(--gold-glow) !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.btn-cta-main:hover, #btn-generate:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 139, 69, 0.35) !important;
+}
+
+/* Floating Bottom Navigation Dock (Pinterest Dock) */
+#floatingBottomDock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(215, 168, 102, 0.3);
+  box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 90vw;
+}
+.dock-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.dock-nav-item .dock-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.dock-nav-item.active, .dock-nav-item:hover {
+  color: var(--forest-dark);
+}
+.dock-nav-item.active .dock-icon {
+  color: var(--gold-accent);
+  transform: scale(1.1);
+}
+
 </style>
 
 </head>
@@ -2030,7 +2839,107 @@
   </div>
 
   <!-- STEP NAV -->
-  <div id="progress-area" style="padding:0 24px;margin:20px 0 0">
+  
+  <!-- PINTEREST WARM SAND DESTINATION SHOWCASE -->
+  <section id="pinterestShowcase" style="margin-top: 14px;">
+    <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div>
+        <div style="font-size: 11.5px; font-weight: 700; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 0.08em;">Destinasi Pilihan</div>
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: var(--forest-dark); letter-spacing: -0.02em;">Banyuwangi Sunrise of Java</div>
+      </div>
+      <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); cursor: pointer;" onclick="document.getElementById('step-1')?.scrollIntoView({behavior:'smooth'})">Mulai Rencana ↓</div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="category-pills-scroll">
+      <div class="cat-pill active">✨ Rekomendasi</div>
+      <div class="cat-pill">🌋 Gunung & Kawah</div>
+      <div class="cat-pill">🌊 Pantai & Savana</div>
+      <div class="cat-pill">🌲 Hutan De Djawatan</div>
+      <div class="cat-pill">☕ Kuliner Osing</div>
+    </div>
+
+    <!-- Hero Cards Carousel -->
+    <div class="hero-carousel-container">
+      <!-- Card 1: Kawah Ijen -->
+      <div class="hero-dest-card" onclick="document.getElementById('step-1')?.scrollIntoView({behavior:'smooth'})">
+        <img src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?w=700&q=80" alt="Kawah Ijen" loading="lazy">
+        <div class="hero-dest-overlay">
+          <div class="hero-badge-top">
+            <span class="frosted-rating-pill">★ 4.9 · Geopark UNESCO</span>
+            <span class="bookmark-btn-circle">♥</span>
+          </div>
+          <div class="hero-info-bottom">
+            <div class="hero-title-main">Kawah Ijen & Blue Fire</div>
+            <div class="hero-sub-location">📍 Licin, Banyuwangi</div>
+            <div class="hero-footer-row">
+              <span class="hero-price-tag">Mulai Rp150.000 / org</span>
+              <span class="hero-action-pill">Eksplorasi →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Baluran -->
+      <div class="hero-dest-card" onclick="document.getElementById('step-1')?.scrollIntoView({behavior:'smooth'})">
+        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80" alt="TN Baluran" loading="lazy">
+        <div class="hero-dest-overlay">
+          <div class="hero-badge-top">
+            <span class="frosted-rating-pill">★ 4.9 · Africa van Java</span>
+            <span class="bookmark-btn-circle">♥</span>
+          </div>
+          <div class="hero-info-bottom">
+            <div class="hero-title-main">Savana Bekol Baluran</div>
+            <div class="hero-sub-location">📍 Banyuputih, Situbondo-Banyuwangi</div>
+            <div class="hero-footer-row">
+              <span class="hero-price-tag">Mulai Rp50.000 / org</span>
+              <span class="hero-action-pill">Eksplorasi →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: De Djawatan -->
+      <div class="hero-dest-card" onclick="document.getElementById('step-1')?.scrollIntoView({behavior:'smooth'})">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=80" alt="De Djawatan" loading="lazy">
+        <div class="hero-dest-overlay">
+          <div class="hero-badge-top">
+            <span class="frosted-rating-pill">★ 4.8 · Hutan Trembesi</span>
+            <span class="bookmark-btn-circle">♥</span>
+          </div>
+          <div class="hero-info-bottom">
+            <div class="hero-title-main">De Djawatan Benculuk</div>
+            <div class="hero-sub-location">📍 Cluring, Banyuwangi</div>
+            <div class="hero-footer-row">
+              <span class="hero-price-tag">Mulai Rp25.000 / org</span>
+              <span class="hero-action-pill">Eksplorasi →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Pulau Merah -->
+      <div class="hero-dest-card" onclick="document.getElementById('step-1')?.scrollIntoView({behavior:'smooth'})">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" alt="Pulau Merah" loading="lazy">
+        <div class="hero-dest-overlay">
+          <div class="hero-badge-top">
+            <span class="frosted-rating-pill">★ 4.8 · Sunset Surfing</span>
+            <span class="bookmark-btn-circle">♥</span>
+          </div>
+          <div class="hero-info-bottom">
+            <div class="hero-title-main">Pantai Pulau Merah</div>
+            <div class="hero-sub-location">📍 Pesanggaran, Banyuwangi</div>
+            <div class="hero-footer-row">
+              <span class="hero-price-tag">Mulai Rp20.000 / org</span>
+              <span class="hero-action-pill">Eksplorasi →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div id="progress-area" style="padding:0 24px;margin:20px 0 0">
     <div class="step-labels">
       <span class="step-label" data-i="1">Destinasi</span>
       <span class="step-label" data-i="2">Kuliner</span>
@@ -4036,6 +4945,273 @@ function buildPrintPage(it) {
     box-shadow: 0 4px 14px rgba(255, 94, 54, 0.4) !important;
   }
 
+
+/* ── PINTEREST WARM SAND & FOREST LINEN LUXURY UI ────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+#header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.03) !important;
+}
+
+.logo-icon {
+  background: var(--forest-dark) !important;
+  color: var(--gold-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--forest-dark) !important;
+}
+
+.logo-badge {
+  background: var(--sand-pill) !important;
+  color: var(--forest-dark) !important;
+  border: 1px solid rgba(215, 168, 102, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Category Pills Bar (Pinterest style) */
+.category-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills-scroll::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--sand-pill);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill.active, .cat-pill:hover {
+  background: var(--forest-dark);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2);
+}
+
+/* Hero Destination Cards Carousel */
+.hero-carousel-container {
+  padding: 10px 20px 18px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-carousel-container::-webkit-scrollbar { display: none; }
+
+.hero-dest-card {
+  flex: 0 0 260px;
+  height: 350px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 30, 15, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.hero-dest-card:active {
+  transform: scale(0.98);
+}
+.hero-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-dest-card:hover img {
+  transform: scale(1.04);
+}
+.hero-dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(18,25,20,0.85) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #fff;
+}
+.hero-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frosted-rating-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bookmark-btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+}
+.hero-info-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-title-main {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFDF9;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hero-sub-location {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.hero-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+.hero-action-pill {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Option Cards (Warm Sand Elevated Cards) */
+.opt-btn, .choice-card, .plan-card {
+  border-radius: 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.03) !important;
+  transition: all 0.22s ease !important;
+}
+.opt-btn:hover, .choice-card:hover {
+  border-color: var(--gold-accent) !important;
+  transform: translateY(-2px);
+}
+.opt-btn.active, .choice-card.selected {
+  border: 2px solid var(--gold-accent) !important;
+  background: rgba(215, 168, 102, 0.08) !important;
+  box-shadow: 0 6px 20px var(--gold-glow) !important;
+}
+
+/* Primary Action CTA Button (Pill Button Luxury) */
+.btn-cta-main, button[type="submit"], #btn-generate {
+  border-radius: 9999px !important;
+  background: var(--gold-accent) !important;
+  color: var(--forest-dark) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 14px 28px !important;
+  box-shadow: 0 8px 24px var(--gold-glow) !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.btn-cta-main:hover, #btn-generate:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 139, 69, 0.35) !important;
+}
+
+/* Floating Bottom Navigation Dock (Pinterest Dock) */
+#floatingBottomDock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(215, 168, 102, 0.3);
+  box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 90vw;
+}
+.dock-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.dock-nav-item .dock-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.dock-nav-item.active, .dock-nav-item:hover {
+  color: var(--forest-dark);
+}
+.dock-nav-item.active .dock-icon {
+  color: var(--gold-accent);
+  transform: scale(1.1);
+}
+
 </style>
 
 <!-- =====================================================================
@@ -4399,6 +5575,273 @@ function buildPrintPage(it) {
     box-shadow: 0 4px 14px rgba(255, 94, 54, 0.4) !important;
   }
 
+
+/* ── PINTEREST WARM SAND & FOREST LINEN LUXURY UI ────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+#header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.03) !important;
+}
+
+.logo-icon {
+  background: var(--forest-dark) !important;
+  color: var(--gold-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2) !important;
+}
+
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--forest-dark) !important;
+}
+
+.logo-badge {
+  background: var(--sand-pill) !important;
+  color: var(--forest-dark) !important;
+  border: 1px solid rgba(215, 168, 102, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* Category Pills Bar (Pinterest style) */
+.category-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 20px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills-scroll::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--sand-pill);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-pill.active, .cat-pill:hover {
+  background: var(--forest-dark);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(28, 37, 30, 0.2);
+}
+
+/* Hero Destination Cards Carousel */
+.hero-carousel-container {
+  padding: 10px 20px 18px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-carousel-container::-webkit-scrollbar { display: none; }
+
+.hero-dest-card {
+  flex: 0 0 260px;
+  height: 350px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 30, 15, 0.12);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.hero-dest-card:active {
+  transform: scale(0.98);
+}
+.hero-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-dest-card:hover img {
+  transform: scale(1.04);
+}
+.hero-dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(18,25,20,0.85) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #fff;
+}
+.hero-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.frosted-rating-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bookmark-btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+}
+.hero-info-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-title-main {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFDF9;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hero-sub-location {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.hero-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+.hero-action-pill {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Option Cards (Warm Sand Elevated Cards) */
+.opt-btn, .choice-card, .plan-card {
+  border-radius: 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.03) !important;
+  transition: all 0.22s ease !important;
+}
+.opt-btn:hover, .choice-card:hover {
+  border-color: var(--gold-accent) !important;
+  transform: translateY(-2px);
+}
+.opt-btn.active, .choice-card.selected {
+  border: 2px solid var(--gold-accent) !important;
+  background: rgba(215, 168, 102, 0.08) !important;
+  box-shadow: 0 6px 20px var(--gold-glow) !important;
+}
+
+/* Primary Action CTA Button (Pill Button Luxury) */
+.btn-cta-main, button[type="submit"], #btn-generate {
+  border-radius: 9999px !important;
+  background: var(--gold-accent) !important;
+  color: var(--forest-dark) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 14px 28px !important;
+  box-shadow: 0 8px 24px var(--gold-glow) !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.btn-cta-main:hover, #btn-generate:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(194, 139, 69, 0.35) !important;
+}
+
+/* Floating Bottom Navigation Dock (Pinterest Dock) */
+#floatingBottomDock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(215, 168, 102, 0.3);
+  box-shadow: 0 14px 36px rgba(40, 30, 15, 0.12);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 90vw;
+}
+.dock-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.dock-nav-item .dock-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.dock-nav-item.active, .dock-nav-item:hover {
+  color: var(--forest-dark);
+}
+.dock-nav-item.active .dock-icon {
+  color: var(--gold-accent);
+  transform: scale(1.1);
+}
+
 </style>
 
 </head>
@@ -4485,6 +5928,31 @@ function buildPrintPage(it) {
 <script>
   window.addEventListener('load', () => setTimeout(() => window.print(), 900));
 <\/script>
+
+  <!-- PINTEREST FLOATING BOTTOM NAVIGATION DOCK -->
+  <nav id="floatingBottomDock" aria-label="Navigasi Utama">
+    <a href="#" class="dock-nav-item active">
+      <span class="dock-icon">🏠</span>
+      <span>Beranda</span>
+    </a>
+    <a href="route3d.html" class="dock-nav-item">
+      <span class="dock-icon">🗺️</span>
+      <span>Rute 3D</span>
+    </a>
+    <a href="reel_player.html" class="dock-nav-item">
+      <span class="dock-icon">🎬</span>
+      <span>Reels</span>
+    </a>
+    <a href="rpg.html" class="dock-nav-item">
+      <span class="dock-icon">⚔️</span>
+      <span>Peta RPG</span>
+    </a>
+    <a href="#header" class="dock-nav-item" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="dock-icon">⬆️</span>
+      <span>Atas</span>
+    </a>
+  </nav>
+
 </body>
 </html>`;
 }
@@ -6987,5 +8455,30 @@ function partialUpdateTransportSchedule() {
 }
 
 </script>
+
+  <!-- PINTEREST FLOATING BOTTOM NAVIGATION DOCK -->
+  <nav id="floatingBottomDock" aria-label="Navigasi Utama">
+    <a href="#" class="dock-nav-item active">
+      <span class="dock-icon">🏠</span>
+      <span>Beranda</span>
+    </a>
+    <a href="route3d.html" class="dock-nav-item">
+      <span class="dock-icon">🗺️</span>
+      <span>Rute 3D</span>
+    </a>
+    <a href="reel_player.html" class="dock-nav-item">
+      <span class="dock-icon">🎬</span>
+      <span>Reels</span>
+    </a>
+    <a href="rpg.html" class="dock-nav-item">
+      <span class="dock-icon">⚔️</span>
+      <span>Peta RPG</span>
+    </a>
+    <a href="#header" class="dock-nav-item" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="dock-icon">⬆️</span>
+      <span>Atas</span>
+    </a>
+  </nav>
+
 </body>
 </html>
