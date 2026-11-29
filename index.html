@@ -1798,6 +1798,594 @@ input:focus, select:focus, textarea:focus {
 }
 </style>
 
+
+<style id="wandr-native-app-theme">
+/* ── SWIFTGO (IMG 4) x LUXURY TRAVEL (IMG 5) NATIVE APP THEME ── */
+:root {
+  --primary:        #E8532F;       /* Warm Vibrant Terracotta/Orange CTA */
+  --primary-hover:  #CF421F;
+  --primary-glow:   rgba(232, 83, 47, 0.28);
+  --gold-accent:    #D7A866;
+  --bg-app:         #FAF7F0;       /* Soft Linen Warm Sand */
+  --surface-white:  #FFFFFF;       /* Milk White Pure Surface */
+  --surface-subtle: #FFFDF9;
+  --border-app:     #EAE3D2;
+  --border-focus:   #E8532F;
+  --text-main:      #1A221C;       /* Deep Forest Charcoal */
+  --text-sub:       #525C6A;       /* High Contrast Slate */
+  --text-muted:     #788292;
+  --chip-bg:        #EFE9DC;
+  --radius-card:    22px;
+  --radius-btn:     9999px;
+  --radius-input:   14px;
+  --shadow-card:    0 8px 24px rgba(40, 30, 15, 0.05);
+  --shadow-elevate: 0 14px 34px rgba(40, 30, 15, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  min-height: 100vh;
+  padding-bottom: 95px !important; /* Safe padding for bottom bar */
+}
+
+#app {
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background-color: var(--bg-app) !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 1. MODERN TOP APP BAR (SwiftGo Header Style) ── */
+#header {
+  background: var(--surface-white) !important;
+  border-bottom: 1px solid var(--border-app) !important;
+  padding: 14px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  box-shadow: 0 2px 12px rgba(40, 30, 15, 0.03) !important;
+}
+.header-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 19px;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.header-title-box {
+  display: flex;
+  flex-direction: column;
+}
+.header-brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.header-location-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.header-avatar-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  border: 1.5px solid var(--border-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+/* ── 2. HORIZONTAL MULTI-STEP PROGRESS TRACKER (SwiftGo Image 4) ── */
+#progress-area {
+  padding: 12px 20px 4px !important;
+  margin: 0 !important;
+  background: var(--bg-app) !important;
+}
+.app-stepper-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-btn);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-card);
+}
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.stepper-num-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.stepper-item.active {
+  color: var(--primary);
+}
+.stepper-item.active .stepper-num-circle {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+.stepper-item.done .stepper-num-circle {
+  background: #10B981;
+  color: #fff;
+}
+.stepper-divider-arrow {
+  color: var(--border-app);
+  font-size: 10px;
+}
+
+/* ── 3. CARDS & HERO IN APP CONTAINER ── */
+#content {
+  padding: 16px 20px !important;
+  flex: 1;
+}
+
+/* App Hero Lifestyle Card (SwiftGo & Luxury Travel) */
+.app-hero-card {
+  background: linear-gradient(145deg, #1A241D 0%, #25332A 100%);
+  border-radius: var(--radius-card);
+  padding: 24px 22px;
+  color: #fff;
+  box-shadow: var(--shadow-elevate);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.app-hero-tag {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-btn);
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.app-hero-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFDF9;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.app-hero-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.app-hero-btn {
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: var(--radius-btn);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px var(--primary-glow);
+  transition: all 0.25s ease;
+}
+.app-hero-btn:hover, .app-hero-btn:active {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ── 4. DESTINATION & SELECTION CARDS (Image 4 & 5 Style) ── */
+.app-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.app-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+.app-section-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Category Filters Bar */
+.app-filter-pills-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.app-filter-pills-row::-webkit-scrollbar { display: none; }
+
+.app-pill-btn {
+  flex-shrink: 0;
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  color: var(--text-sub);
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.app-pill-btn.active, .app-pill-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Modern App Search Box */
+.app-search-input-box {
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-btn);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.app-search-input-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 4px 18px var(--primary-glow);
+}
+.app-search-input-box input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-main) !important;
+  padding: 0 !important;
+}
+
+/* High-Craft Destination Card (SwiftGo Style) */
+.dest-card-modern {
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-card);
+}
+.dest-card-modern:active {
+  transform: scale(0.98);
+}
+.dest-card-modern.selected {
+  border-color: var(--primary);
+  background: #FFFDFB;
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+.dest-thumb-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--chip-bg);
+  position: relative;
+}
+.dest-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dest-info-col {
+  flex: 1;
+  min-width: 0;
+}
+.dest-title-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.dest-meta-text {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dest-tag-chip {
+  background: var(--chip-bg);
+  color: var(--text-sub);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-btn);
+}
+.dest-checkbox-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: transparent;
+  transition: all 0.2s ease;
+}
+.dest-card-modern.selected .dest-checkbox-circle {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ── 5. FORM INPUTS & VEHICLE SELECTION (SwiftGo Package Type Style) ── */
+.app-form-group {
+  margin-bottom: 18px;
+}
+.app-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.app-input-styled {
+  width: 100%;
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: var(--radius-input);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-family: inherit;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.app-input-styled:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Package Type Selection Grid (From SwiftGo Image 4) */
+.package-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.package-card {
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.package-card.selected {
+  border-color: var(--primary);
+  background: #FFFDFB;
+  box-shadow: 0 6px 18px var(--primary-glow);
+}
+.package-card-icon {
+  font-size: 24px;
+}
+.package-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.package-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.package-card-price {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+/* ── 6. TIMELINE & ITINERARY RESULTS (SwiftGo Live Tracking Style) ── */
+.timeline-stepper-box {
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+.timeline-row-item {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 22px;
+}
+.timeline-row-item:last-child {
+  padding-bottom: 0;
+}
+.timeline-connector-line {
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-app);
+}
+.timeline-dot-pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  z-index: 2;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+.timeline-content-col {
+  flex: 1;
+}
+.timeline-time-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--primary);
+  background: rgba(232, 83, 47, 0.1);
+  padding: 3px 8px;
+  border-radius: var(--radius-btn);
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.timeline-act-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.timeline-act-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+/* ── 7. STICKY APP BOTTOM ACTION BAR (Zero Obstruction) ── */
+#nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid var(--border-app) !important;
+  padding: 12px 20px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  box-shadow: 0 -6px 20px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back {
+  flex: 0 0 100px !important;
+  background: var(--chip-bg) !important;
+  color: var(--text-main) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-btn) !important;
+  padding: 12px !important;
+  border: 1px solid var(--border-app) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next {
+  flex: 1 !important;
+  background: var(--primary) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: var(--radius-btn) !important;
+  padding: 14px 24px !important;
+  border: none !important;
+  box-shadow: 0 6px 20px var(--primary-glow) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+}
+#btn-next:disabled {
+  background: #CBD5E1 !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -1923,15 +2511,35 @@ input:focus, select:focus, textarea:focus {
   </div>
 
   <!-- STEP NAV -->
-  <div id="progress-area" style="padding:0 24px;margin:20px 0 0">
-    <div class="step-labels">
-      <span class="step-label" data-i="1">Destinasi</span>
-      <span class="step-label" data-i="2">Kuliner</span>
-      <span class="step-label" data-i="3">Transport</span>
-      <span class="step-label" data-i="4">Preferensi</span>
-      <span class="step-label" data-i="5">Susun</span>
-      <div class="step-indicator" id="step-ind"></div>
+  <!-- SWIFTGO HORIZONTAL STEPPER -->
+  <div id="progress-area">
+    <div class="app-stepper-wrap">
+      <div class="stepper-item" data-i="1" onclick="if(S.step>1)goToStep(1)">
+        <span class="stepper-num-circle">1</span>
+        <span>Destinasi</span>
+      </div>
+      <span class="stepper-divider-arrow">›</span>
+      <div class="stepper-item" data-i="2" onclick="if(S.step>2)goToStep(2)">
+        <span class="stepper-num-circle">2</span>
+        <span>Kuliner</span>
+      </div>
+      <span class="stepper-divider-arrow">›</span>
+      <div class="stepper-item" data-i="3" onclick="if(S.step>3)goToStep(3)">
+        <span class="stepper-num-circle">3</span>
+        <span>Waktu</span>
+      </div>
+      <span class="stepper-divider-arrow">›</span>
+      <div class="stepper-item" data-i="4" onclick="if(S.step>4)goToStep(4)">
+        <span class="stepper-num-circle">4</span>
+        <span>Transport</span>
+      </div>
+      <span class="stepper-divider-arrow">›</span>
+      <div class="stepper-item" data-i="5" onclick="if(S.step>5)goToStep(5)">
+        <span class="stepper-num-circle">5</span>
+        <span>Itinerary</span>
+      </div>
     </div>
+  </div>
     <div class="progress-bar">
       <div class="progress-fill" id="progress-fill" style="width:0%"></div>
     </div>
@@ -2592,15 +3200,15 @@ function showToast(message, duration = 2600) {
 }
 
 function updateProgress() {
-  const pct = S.step<=0 ? 0 : (S.step >= 5 ? 100 : (S.step / 5) * 100);
-  document.getElementById('progress-fill').style.width = pct + '%';
-  document.querySelectorAll('.step-label').forEach(el => {
+  document.querySelectorAll('.stepper-item').forEach(el => {
     const i = +el.dataset.i;
-    el.className = 'step-label' + (i===S.step?' active': i<S.step?' done':'');
+    el.classList.remove('active', 'done');
+    if (i === S.step) {
+      el.classList.add('active');
+    } else if (i < S.step) {
+      el.classList.add('done');
+    }
   });
-  document.getElementById('progress-area').style.display =
-    (S.step===0 || (S.step===5 && (S.loading || S.itinerary))) ? 'none' : '';
-  moveStepIndicator();
 }
 
 function moveStepIndicator() {
@@ -2790,15 +3398,46 @@ const DEST_CAT_COLOR = { alam:'rgba(74,144,74,.8)', pantai:'rgba(57,157,224,.8)'
 
 function renderStepHero() {
   return `
-    <div class="hero-wrap">
-      <div class="hero-eyebrow">Wandr · Banyuwangi</div>
-      <h1 class="hero-title">Petualangan berikutnya,<br><em>mau kemana aja?</em></h1>
-      <p class="hero-sub">Dari blue fire Ijen sampai pasir hitam Pulau Merah — Wandr bantu susun rutenya, kamu tinggal jalan.</p>
-      <div class="hero-cta-wrap">
-        <button id="btn-hero-start" class="hero-cta">Yuk, Mulai Jalan-jalan →</button>
+    <div class="app-hero-card">
+      <div class="app-hero-tag">✨ Wandr · Banyuwangi</div>
+      <h1 class="app-hero-title">Petualangan berikutnya,<br>mau kemana aja?</h1>
+      <p class="app-hero-sub">Dari Blue Fire Kawah Ijen sampai Savana Baluran — Wandr bantu susun jadwal & rute otomatis dalam 2 menit.</p>
+      <button id="btn-hero-start" class="app-hero-btn">
+        <span>Mulai Susun Jadwal</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- Quick Highlights Preview (Image 5 Style) -->
+    <div class="app-section-header">
+      <div class="app-section-title">Spot Populer Banyuwangi</div>
+      <a href="explore.html" class="app-section-subtitle">Lihat Semua →</a>
+    </div>
+
+    <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none">
+      <div style="flex:0 0 160px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border-app);box-shadow:var(--shadow-card);cursor:pointer" onclick="goToStep(1)">
+        <img src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?w=500&q=80" style="width:100%;height:100px;object-fit:cover">
+        <div style="padding:10px">
+          <div style="font-size:13px;font-weight:800;color:var(--text-main)">Kawah Ijen</div>
+          <div style="font-size:10.5px;color:var(--text-muted)">★ 4.9 · Geopark</div>
+        </div>
       </div>
-      <div class="hero-hint">Gratis · 5 langkah singkat · ~2 menit</div>
-    </div>`;
+      <div style="flex:0 0 160px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border-app);box-shadow:var(--shadow-card);cursor:pointer" onclick="goToStep(1)">
+        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80" style="width:100%;height:100px;object-fit:cover">
+        <div style="padding:10px">
+          <div style="font-size:13px;font-weight:800;color:var(--text-main)">TN Baluran</div>
+          <div style="font-size:10.5px;color:var(--text-muted)">★ 4.9 · Savana</div>
+        </div>
+      </div>
+      <div style="flex:0 0 160px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border-app);box-shadow:var(--shadow-card);cursor:pointer" onclick="goToStep(1)">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500&q=80" style="width:100%;height:100px;object-fit:cover">
+        <div style="padding:10px">
+          <div style="font-size:13px;font-weight:800;color:var(--text-main)">De Djawatan</div>
+          <div style="font-size:10.5px;color:var(--text-muted)">★ 4.8 · Trembesi</div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderStepDest() {
@@ -3766,6 +4405,594 @@ input:focus, select:focus, textarea:focus {
 .train-price {
   color: #C28B45 !important;
   font-weight: 800 !important;
+}
+</style>
+
+
+<style id="wandr-native-app-theme">
+/* ── SWIFTGO (IMG 4) x LUXURY TRAVEL (IMG 5) NATIVE APP THEME ── */
+:root {
+  --primary:        #E8532F;       /* Warm Vibrant Terracotta/Orange CTA */
+  --primary-hover:  #CF421F;
+  --primary-glow:   rgba(232, 83, 47, 0.28);
+  --gold-accent:    #D7A866;
+  --bg-app:         #FAF7F0;       /* Soft Linen Warm Sand */
+  --surface-white:  #FFFFFF;       /* Milk White Pure Surface */
+  --surface-subtle: #FFFDF9;
+  --border-app:     #EAE3D2;
+  --border-focus:   #E8532F;
+  --text-main:      #1A221C;       /* Deep Forest Charcoal */
+  --text-sub:       #525C6A;       /* High Contrast Slate */
+  --text-muted:     #788292;
+  --chip-bg:        #EFE9DC;
+  --radius-card:    22px;
+  --radius-btn:     9999px;
+  --radius-input:   14px;
+  --shadow-card:    0 8px 24px rgba(40, 30, 15, 0.05);
+  --shadow-elevate: 0 14px 34px rgba(40, 30, 15, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  min-height: 100vh;
+  padding-bottom: 95px !important; /* Safe padding for bottom bar */
+}
+
+#app {
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  background-color: var(--bg-app) !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 1. MODERN TOP APP BAR (SwiftGo Header Style) ── */
+#header {
+  background: var(--surface-white) !important;
+  border-bottom: 1px solid var(--border-app) !important;
+  padding: 14px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  box-shadow: 0 2px 12px rgba(40, 30, 15, 0.03) !important;
+}
+.header-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 19px;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.header-title-box {
+  display: flex;
+  flex-direction: column;
+}
+.header-brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.header-location-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.header-avatar-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  border: 1.5px solid var(--border-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+/* ── 2. HORIZONTAL MULTI-STEP PROGRESS TRACKER (SwiftGo Image 4) ── */
+#progress-area {
+  padding: 12px 20px 4px !important;
+  margin: 0 !important;
+  background: var(--bg-app) !important;
+}
+.app-stepper-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-btn);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-card);
+}
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.stepper-num-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.stepper-item.active {
+  color: var(--primary);
+}
+.stepper-item.active .stepper-num-circle {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+.stepper-item.done .stepper-num-circle {
+  background: #10B981;
+  color: #fff;
+}
+.stepper-divider-arrow {
+  color: var(--border-app);
+  font-size: 10px;
+}
+
+/* ── 3. CARDS & HERO IN APP CONTAINER ── */
+#content {
+  padding: 16px 20px !important;
+  flex: 1;
+}
+
+/* App Hero Lifestyle Card (SwiftGo & Luxury Travel) */
+.app-hero-card {
+  background: linear-gradient(145deg, #1A241D 0%, #25332A 100%);
+  border-radius: var(--radius-card);
+  padding: 24px 22px;
+  color: #fff;
+  box-shadow: var(--shadow-elevate);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.app-hero-tag {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-btn);
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.app-hero-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFDF9;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.app-hero-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.app-hero-btn {
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: var(--radius-btn);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px var(--primary-glow);
+  transition: all 0.25s ease;
+}
+.app-hero-btn:hover, .app-hero-btn:active {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ── 4. DESTINATION & SELECTION CARDS (Image 4 & 5 Style) ── */
+.app-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.app-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+.app-section-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Category Filters Bar */
+.app-filter-pills-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.app-filter-pills-row::-webkit-scrollbar { display: none; }
+
+.app-pill-btn {
+  flex-shrink: 0;
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  color: var(--text-sub);
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.app-pill-btn.active, .app-pill-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Modern App Search Box */
+.app-search-input-box {
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-btn);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.app-search-input-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 4px 18px var(--primary-glow);
+}
+.app-search-input-box input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-main) !important;
+  padding: 0 !important;
+}
+
+/* High-Craft Destination Card (SwiftGo Style) */
+.dest-card-modern {
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-card);
+}
+.dest-card-modern:active {
+  transform: scale(0.98);
+}
+.dest-card-modern.selected {
+  border-color: var(--primary);
+  background: #FFFDFB;
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+.dest-thumb-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--chip-bg);
+  position: relative;
+}
+.dest-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dest-info-col {
+  flex: 1;
+  min-width: 0;
+}
+.dest-title-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.dest-meta-text {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dest-tag-chip {
+  background: var(--chip-bg);
+  color: var(--text-sub);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-btn);
+}
+.dest-checkbox-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: transparent;
+  transition: all 0.2s ease;
+}
+.dest-card-modern.selected .dest-checkbox-circle {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ── 5. FORM INPUTS & VEHICLE SELECTION (SwiftGo Package Type Style) ── */
+.app-form-group {
+  margin-bottom: 18px;
+}
+.app-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.app-input-styled {
+  width: 100%;
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: var(--radius-input);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-family: inherit;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.app-input-styled:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Package Type Selection Grid (From SwiftGo Image 4) */
+.package-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.package-card {
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-app);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+.package-card.selected {
+  border-color: var(--primary);
+  background: #FFFDFB;
+  box-shadow: 0 6px 18px var(--primary-glow);
+}
+.package-card-icon {
+  font-size: 24px;
+}
+.package-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.package-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.package-card-price {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+/* ── 6. TIMELINE & ITINERARY RESULTS (SwiftGo Live Tracking Style) ── */
+.timeline-stepper-box {
+  background: var(--surface-white);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+.timeline-row-item {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 22px;
+}
+.timeline-row-item:last-child {
+  padding-bottom: 0;
+}
+.timeline-connector-line {
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-app);
+}
+.timeline-dot-pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  z-index: 2;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+.timeline-content-col {
+  flex: 1;
+}
+.timeline-time-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--primary);
+  background: rgba(232, 83, 47, 0.1);
+  padding: 3px 8px;
+  border-radius: var(--radius-btn);
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.timeline-act-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.timeline-act-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+/* ── 7. STICKY APP BOTTOM ACTION BAR (Zero Obstruction) ── */
+#nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid var(--border-app) !important;
+  padding: 12px 20px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 9999 !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  box-shadow: 0 -6px 20px rgba(40, 30, 15, 0.05) !important;
+}
+#btn-back {
+  flex: 0 0 100px !important;
+  background: var(--chip-bg) !important;
+  color: var(--text-main) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-btn) !important;
+  padding: 12px !important;
+  border: 1px solid var(--border-app) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+#btn-next {
+  flex: 1 !important;
+  background: var(--primary) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: var(--radius-btn) !important;
+  padding: 14px 24px !important;
+  border: none !important;
+  box-shadow: 0 6px 20px var(--primary-glow) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+}
+#btn-next:disabled {
+  background: #CBD5E1 !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
 }
 </style>
 
