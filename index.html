@@ -293,12 +293,7 @@
       font-style: italic;
       color: #DCA564 !important;
     }
-    .hero-sub {
-      font-size: 13px;
-      color: #E2D9CC !important;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
+    .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
     .hero-cta {
       width: 100%;
       background: #DCA564 !important;
@@ -1171,12 +1166,7 @@
       font-style: italic;
       color: #DCA564 !important;
     }
-    .hero-sub {
-      font-size: 13px;
-      color: #E2D9CC !important;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
+    .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
     .hero-cta {
       width: 100%;
       background: #DCA564 !important;
@@ -1843,13 +1833,7 @@ body, html {
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
-.hero-sub {
-  color: #E2D9CC !important;
-  font-size: 12.5px !important;
-  line-height: 1.45 !important;
-  margin-top: 6px !important;
-  margin-bottom: 16px !important;
-}
+.hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
 .hero-cta {
   background: #DCA564 !important;
   color: #1C251E !important;
@@ -2123,10 +2107,7 @@ input::placeholder {
     font-size: 32px !important;
     line-height: 1.2 !important;
   }
-  .hero-sub {
-    font-size: 15px !important;
-    max-width: 600px !important;
-  }
+  .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
   .hero-cta {
     width: auto !important;
     display: inline-flex !important;
@@ -2179,6 +2160,51 @@ input::placeholder {
   }
   .dest-grid {
     grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+
+/* ── POPULER & KOTAK PILIHAN LANGSUNG (ANTI-SLOP & HIGH CONTRAST) ── */
+.s0-search-caption {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12.5px !important;
+  margin: 10px 0 6px !important;
+  line-height: 1.4 !important;
+}
+
+.s0-eyebrow {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 10px 0 6px !important;
+  display: block !important;
+}
+
+#dest-quick-list, .s0-grid {
+  margin-top: 4px !important;
+}
+
+/* ── 4. MODE DESKTOP: TOMBOL KEMBALI & LANJUT DI BAWAH KOTAK KONTEN (BUKAN DI DASAR MONITOR!) ── */
+@media (min-width: 768px) {
+  /* Di Desktop, bilah navigasi ditarik ke atas tepat di bawah kotak konten / populer */
+  #nav {
+    position: static !important;
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+    border-radius: 20px !important;
+    border: 1px solid #E4DCD0 !important;
+    background: #FFFDF9 !important;
+    box-shadow: 0 4px 18px rgba(40, 30, 15, 0.06) !important;
+    padding: 16px 24px !important;
+  }
+  
+  /* Di Desktop, container tidak perlu padding bawah 110px karena #nav sudah static */
+  #app {
+    padding-bottom: 30px !important;
   }
 }
 
@@ -3002,13 +3028,7 @@ body, html {
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
-.hero-sub {
-  color: #E2D9CC !important;
-  font-size: 12.5px !important;
-  line-height: 1.45 !important;
-  margin-top: 6px !important;
-  margin-bottom: 16px !important;
-}
+.hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
 .hero-cta {
   background: #DCA564 !important;
   color: #1C251E !important;
@@ -3282,10 +3302,7 @@ input::placeholder {
     font-size: 32px !important;
     line-height: 1.2 !important;
   }
-  .hero-sub {
-    font-size: 15px !important;
-    max-width: 600px !important;
-  }
+  .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
   .hero-cta {
     width: auto !important;
     display: inline-flex !important;
@@ -3338,6 +3355,51 @@ input::placeholder {
   }
   .dest-grid {
     grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+
+/* ── POPULER & KOTAK PILIHAN LANGSUNG (ANTI-SLOP & HIGH CONTRAST) ── */
+.s0-search-caption {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12.5px !important;
+  margin: 10px 0 6px !important;
+  line-height: 1.4 !important;
+}
+
+.s0-eyebrow {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 10px 0 6px !important;
+  display: block !important;
+}
+
+#dest-quick-list, .s0-grid {
+  margin-top: 4px !important;
+}
+
+/* ── 4. MODE DESKTOP: TOMBOL KEMBALI & LANJUT DI BAWAH KOTAK KONTEN (BUKAN DI DASAR MONITOR!) ── */
+@media (min-width: 768px) {
+  /* Di Desktop, bilah navigasi ditarik ke atas tepat di bawah kotak konten / populer */
+  #nav {
+    position: static !important;
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+    border-radius: 20px !important;
+    border: 1px solid #E4DCD0 !important;
+    background: #FFFDF9 !important;
+    box-shadow: 0 4px 18px rgba(40, 30, 15, 0.06) !important;
+    padding: 16px 24px !important;
+  }
+  
+  /* Di Desktop, container tidak perlu padding bawah 110px karena #nav sudah static */
+  #app {
+    padding-bottom: 30px !important;
   }
 }
 
@@ -4462,7 +4524,7 @@ function renderStepDest() {
         value="${esc(S.destInput)}" placeholder="Cari destinasi lain, mis. Pulau Merah, Teluk Hijau…">
       ${S.destInput?`<span id="btn-clear-input" class="s0-sc-clear">✕</span>`:''}
     </div>
-    ${query?'':'<p class="s0-search-caption">atau pilih langsung dari populer di bawah 👇</p>'}
+    ${query?'':'<p class="s0-search-caption">atau pilih langsung dari populer di bawah, ketuk tinggal pilih, bisa lebih dari satu tempat</p>'}
 
     <div class="s0-cats" id="cat-btns">${query?catBtns:''}</div>
 
@@ -4473,7 +4535,7 @@ function renderStepDest() {
     <div id="dest-cards-list">${query?rows:''}</div>
 
     <div class="s0-eyebrow">Populer</div>
-    <p class="s0-hint">Ketuk untuk pilih — bisa lebih dari satu tempat 👆</p>
+    
     <div class="s0-grid" id="dest-quick-list">${quickCards}</div>
     ${populerMoreBtn}
     <div style="height:12px;"></div>`;
@@ -5930,13 +5992,7 @@ body, html {
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
-.hero-sub {
-  color: #E2D9CC !important;
-  font-size: 12.5px !important;
-  line-height: 1.45 !important;
-  margin-top: 6px !important;
-  margin-bottom: 16px !important;
-}
+.hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
 .hero-cta {
   background: #DCA564 !important;
   color: #1C251E !important;
@@ -6210,10 +6266,7 @@ input::placeholder {
     font-size: 32px !important;
     line-height: 1.2 !important;
   }
-  .hero-sub {
-    font-size: 15px !important;
-    max-width: 600px !important;
-  }
+  .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
   .hero-cta {
     width: auto !important;
     display: inline-flex !important;
@@ -6266,6 +6319,51 @@ input::placeholder {
   }
   .dest-grid {
     grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+
+/* ── POPULER & KOTAK PILIHAN LANGSUNG (ANTI-SLOP & HIGH CONTRAST) ── */
+.s0-search-caption {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12.5px !important;
+  margin: 10px 0 6px !important;
+  line-height: 1.4 !important;
+}
+
+.s0-eyebrow {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 10px 0 6px !important;
+  display: block !important;
+}
+
+#dest-quick-list, .s0-grid {
+  margin-top: 4px !important;
+}
+
+/* ── 4. MODE DESKTOP: TOMBOL KEMBALI & LANJUT DI BAWAH KOTAK KONTEN (BUKAN DI DASAR MONITOR!) ── */
+@media (min-width: 768px) {
+  /* Di Desktop, bilah navigasi ditarik ke atas tepat di bawah kotak konten / populer */
+  #nav {
+    position: static !important;
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+    border-radius: 20px !important;
+    border: 1px solid #E4DCD0 !important;
+    background: #FFFDF9 !important;
+    box-shadow: 0 4px 18px rgba(40, 30, 15, 0.06) !important;
+    padding: 16px 24px !important;
+  }
+  
+  /* Di Desktop, container tidak perlu padding bawah 110px karena #nav sudah static */
+  #app {
+    padding-bottom: 30px !important;
   }
 }
 
@@ -7088,13 +7186,7 @@ body, html {
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
-.hero-sub {
-  color: #E2D9CC !important;
-  font-size: 12.5px !important;
-  line-height: 1.45 !important;
-  margin-top: 6px !important;
-  margin-bottom: 16px !important;
-}
+.hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
 .hero-cta {
   background: #DCA564 !important;
   color: #1C251E !important;
@@ -7368,10 +7460,7 @@ input::placeholder {
     font-size: 32px !important;
     line-height: 1.2 !important;
   }
-  .hero-sub {
-    font-size: 15px !important;
-    max-width: 600px !important;
-  }
+  .hero-sub { color: #FFFFFF !important; opacity: 0.95 !important; font-size: 13px !important; line-height: 1.5 !important; margin-top: 6px !important; margin-bottom: 18px !important; }
   .hero-cta {
     width: auto !important;
     display: inline-flex !important;
@@ -7424,6 +7513,51 @@ input::placeholder {
   }
   .dest-grid {
     grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+
+/* ── POPULER & KOTAK PILIHAN LANGSUNG (ANTI-SLOP & HIGH CONTRAST) ── */
+.s0-search-caption {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12.5px !important;
+  margin: 10px 0 6px !important;
+  line-height: 1.4 !important;
+}
+
+.s0-eyebrow {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 10px 0 6px !important;
+  display: block !important;
+}
+
+#dest-quick-list, .s0-grid {
+  margin-top: 4px !important;
+}
+
+/* ── 4. MODE DESKTOP: TOMBOL KEMBALI & LANJUT DI BAWAH KOTAK KONTEN (BUKAN DI DASAR MONITOR!) ── */
+@media (min-width: 768px) {
+  /* Di Desktop, bilah navigasi ditarik ke atas tepat di bawah kotak konten / populer */
+  #nav {
+    position: static !important;
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+    border-radius: 20px !important;
+    border: 1px solid #E4DCD0 !important;
+    background: #FFFDF9 !important;
+    box-shadow: 0 4px 18px rgba(40, 30, 15, 0.06) !important;
+    padding: 16px 24px !important;
+  }
+  
+  /* Di Desktop, container tidak perlu padding bawah 110px karena #nav sudah static */
+  #app {
+    padding-bottom: 30px !important;
   }
 }
 
