@@ -2008,6 +2008,180 @@ input::placeholder {
   cursor: not-allowed !important;
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HIGH-CONTRAST TYPOGRAPHY & RESPONSIVE DESKTOP LAYOUT (WANDR)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. PEMBASMI TEKS PUTIH DI ATAS KANVAS WARM SAND (KONTRAST TINGGI WCAG AAA) */
+#header .logo-text, .logo-text {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* Judul Langkah & Deskripsi (Pilih Destinasi, Isi wisata yang kamu mau...) */
+#content h2, #content .step-heading, #content .step-title, #content h3, .step-title {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+#content p, #content .step-sub, #content .step-desc, #content .step-instruction, .step-desc {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Label POPULER & Ketuk untuk pilih... */
+.field-label, .sec-label, .populer-title, [class*="label"], [class*="subtext"] {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Input Pencarian Destinasi */
+.search-dest-wrap input, .search-box input, input[type="text"] {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+input::placeholder {
+  color: #8C8477 !important;
+}
+
+/* Kartu Destinasi (Teks di dalam kartu porselen) */
+.dest-item, .dest-card {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+.dest-item .dest-name, .dest-card .dest-name, .dest-title {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+}
+.dest-item .dest-sub, .dest-card .dest-meta, .dest-sub {
+  color: #6E685F !important;
+}
+
+/* Tombol Lihat Semua */
+.see-all-btn, [class*="see-all"], .link-text {
+  color: #C58E4B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* 2. MODE DESKTOP ADAPTIF & ELEGAN (@media min-width: 768px) */
+@media (min-width: 768px) {
+  /* Di Desktop, kontainer tidak lagi kejepit kurus 480px, tapi melebar proporsional ke 920px */
+  #app {
+    max-width: 920px !important;
+    margin: 20px auto !important;
+    border-radius: 28px !important;
+    border: 1px solid #E4DCD0 !important;
+    box-shadow: 0 16px 50px rgba(40, 30, 15, 0.08) !important;
+    padding-bottom: 110px !important;
+    overflow: hidden !important;
+  }
+
+  /* Header Desktop yang Lega */
+  #header {
+    padding: 20px 32px !important;
+  }
+  .logo-text {
+    font-size: 22px !important;
+  }
+
+  /* Stepper Bar Melebar Rapi di Desktop */
+  #progress-area {
+    padding: 14px 32px !important;
+  }
+  .step-labels {
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .step-label {
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+  }
+
+  /* Konten Tengah Desktop */
+  #content-wrap {
+    padding: 20px 32px !important;
+  }
+
+  /* Hero Card Desktop */
+  .hero-wrap {
+    padding: 36px 40px !important;
+    margin: 10px 0 24px !important;
+    border-radius: 28px !important;
+  }
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-sub {
+    font-size: 15px !important;
+    max-width: 600px !important;
+  }
+  .hero-cta {
+    width: auto !important;
+    display: inline-flex !important;
+    padding: 14px 36px !important;
+    font-size: 15px !important;
+  }
+
+  /* Grid Destinasi di Desktop Menjadi 3 Kolom Elegan (Bukan Kejepit 2 Kolom!) */
+  .dest-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+  .dest-item, .dest-card {
+    padding: 16px 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Grid Kuliner & Transport di Desktop */
+  .kuliner-grid, .transport-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Bilah Aksi Bawah Desktop (#nav) Melebar Sesuai Kontainer 920px */
+  #nav {
+    max-width: 920px !important;
+    padding: 16px 32px 24px !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-left: 1px solid #E4DCD0 !important;
+    border-right: 1px solid #E4DCD0 !important;
+  }
+  #btn-back {
+    padding: 13px 26px !important;
+    font-size: 14px !important;
+  }
+  #btn-next {
+    padding: 14px 36px !important;
+    font-size: 14.5px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Di Layar Monitor Lebar / Full HD, Grid Destinasi Jadi 4 Kolom Mewah */
+  #app {
+    max-width: 1020px !important;
+  }
+  #nav {
+    max-width: 1020px !important;
+  }
+  .dest-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
 </style>
 
 
@@ -2991,6 +3165,180 @@ input::placeholder {
   color: #9E9689 !important;
   box-shadow: none !important;
   cursor: not-allowed !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HIGH-CONTRAST TYPOGRAPHY & RESPONSIVE DESKTOP LAYOUT (WANDR)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. PEMBASMI TEKS PUTIH DI ATAS KANVAS WARM SAND (KONTRAST TINGGI WCAG AAA) */
+#header .logo-text, .logo-text {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* Judul Langkah & Deskripsi (Pilih Destinasi, Isi wisata yang kamu mau...) */
+#content h2, #content .step-heading, #content .step-title, #content h3, .step-title {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+#content p, #content .step-sub, #content .step-desc, #content .step-instruction, .step-desc {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Label POPULER & Ketuk untuk pilih... */
+.field-label, .sec-label, .populer-title, [class*="label"], [class*="subtext"] {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Input Pencarian Destinasi */
+.search-dest-wrap input, .search-box input, input[type="text"] {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+input::placeholder {
+  color: #8C8477 !important;
+}
+
+/* Kartu Destinasi (Teks di dalam kartu porselen) */
+.dest-item, .dest-card {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+.dest-item .dest-name, .dest-card .dest-name, .dest-title {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+}
+.dest-item .dest-sub, .dest-card .dest-meta, .dest-sub {
+  color: #6E685F !important;
+}
+
+/* Tombol Lihat Semua */
+.see-all-btn, [class*="see-all"], .link-text {
+  color: #C58E4B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* 2. MODE DESKTOP ADAPTIF & ELEGAN (@media min-width: 768px) */
+@media (min-width: 768px) {
+  /* Di Desktop, kontainer tidak lagi kejepit kurus 480px, tapi melebar proporsional ke 920px */
+  #app {
+    max-width: 920px !important;
+    margin: 20px auto !important;
+    border-radius: 28px !important;
+    border: 1px solid #E4DCD0 !important;
+    box-shadow: 0 16px 50px rgba(40, 30, 15, 0.08) !important;
+    padding-bottom: 110px !important;
+    overflow: hidden !important;
+  }
+
+  /* Header Desktop yang Lega */
+  #header {
+    padding: 20px 32px !important;
+  }
+  .logo-text {
+    font-size: 22px !important;
+  }
+
+  /* Stepper Bar Melebar Rapi di Desktop */
+  #progress-area {
+    padding: 14px 32px !important;
+  }
+  .step-labels {
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .step-label {
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+  }
+
+  /* Konten Tengah Desktop */
+  #content-wrap {
+    padding: 20px 32px !important;
+  }
+
+  /* Hero Card Desktop */
+  .hero-wrap {
+    padding: 36px 40px !important;
+    margin: 10px 0 24px !important;
+    border-radius: 28px !important;
+  }
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-sub {
+    font-size: 15px !important;
+    max-width: 600px !important;
+  }
+  .hero-cta {
+    width: auto !important;
+    display: inline-flex !important;
+    padding: 14px 36px !important;
+    font-size: 15px !important;
+  }
+
+  /* Grid Destinasi di Desktop Menjadi 3 Kolom Elegan (Bukan Kejepit 2 Kolom!) */
+  .dest-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+  .dest-item, .dest-card {
+    padding: 16px 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Grid Kuliner & Transport di Desktop */
+  .kuliner-grid, .transport-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Bilah Aksi Bawah Desktop (#nav) Melebar Sesuai Kontainer 920px */
+  #nav {
+    max-width: 920px !important;
+    padding: 16px 32px 24px !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-left: 1px solid #E4DCD0 !important;
+    border-right: 1px solid #E4DCD0 !important;
+  }
+  #btn-back {
+    padding: 13px 26px !important;
+    font-size: 14px !important;
+  }
+  #btn-next {
+    padding: 14px 36px !important;
+    font-size: 14.5px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Di Layar Monitor Lebar / Full HD, Grid Destinasi Jadi 4 Kolom Mewah */
+  #app {
+    max-width: 1020px !important;
+  }
+  #nav {
+    max-width: 1020px !important;
+  }
+  .dest-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
 }
 
 </style>
@@ -5747,6 +6095,180 @@ input::placeholder {
   cursor: not-allowed !important;
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HIGH-CONTRAST TYPOGRAPHY & RESPONSIVE DESKTOP LAYOUT (WANDR)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. PEMBASMI TEKS PUTIH DI ATAS KANVAS WARM SAND (KONTRAST TINGGI WCAG AAA) */
+#header .logo-text, .logo-text {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* Judul Langkah & Deskripsi (Pilih Destinasi, Isi wisata yang kamu mau...) */
+#content h2, #content .step-heading, #content .step-title, #content h3, .step-title {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+#content p, #content .step-sub, #content .step-desc, #content .step-instruction, .step-desc {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Label POPULER & Ketuk untuk pilih... */
+.field-label, .sec-label, .populer-title, [class*="label"], [class*="subtext"] {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Input Pencarian Destinasi */
+.search-dest-wrap input, .search-box input, input[type="text"] {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+input::placeholder {
+  color: #8C8477 !important;
+}
+
+/* Kartu Destinasi (Teks di dalam kartu porselen) */
+.dest-item, .dest-card {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+.dest-item .dest-name, .dest-card .dest-name, .dest-title {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+}
+.dest-item .dest-sub, .dest-card .dest-meta, .dest-sub {
+  color: #6E685F !important;
+}
+
+/* Tombol Lihat Semua */
+.see-all-btn, [class*="see-all"], .link-text {
+  color: #C58E4B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* 2. MODE DESKTOP ADAPTIF & ELEGAN (@media min-width: 768px) */
+@media (min-width: 768px) {
+  /* Di Desktop, kontainer tidak lagi kejepit kurus 480px, tapi melebar proporsional ke 920px */
+  #app {
+    max-width: 920px !important;
+    margin: 20px auto !important;
+    border-radius: 28px !important;
+    border: 1px solid #E4DCD0 !important;
+    box-shadow: 0 16px 50px rgba(40, 30, 15, 0.08) !important;
+    padding-bottom: 110px !important;
+    overflow: hidden !important;
+  }
+
+  /* Header Desktop yang Lega */
+  #header {
+    padding: 20px 32px !important;
+  }
+  .logo-text {
+    font-size: 22px !important;
+  }
+
+  /* Stepper Bar Melebar Rapi di Desktop */
+  #progress-area {
+    padding: 14px 32px !important;
+  }
+  .step-labels {
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .step-label {
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+  }
+
+  /* Konten Tengah Desktop */
+  #content-wrap {
+    padding: 20px 32px !important;
+  }
+
+  /* Hero Card Desktop */
+  .hero-wrap {
+    padding: 36px 40px !important;
+    margin: 10px 0 24px !important;
+    border-radius: 28px !important;
+  }
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-sub {
+    font-size: 15px !important;
+    max-width: 600px !important;
+  }
+  .hero-cta {
+    width: auto !important;
+    display: inline-flex !important;
+    padding: 14px 36px !important;
+    font-size: 15px !important;
+  }
+
+  /* Grid Destinasi di Desktop Menjadi 3 Kolom Elegan (Bukan Kejepit 2 Kolom!) */
+  .dest-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+  .dest-item, .dest-card {
+    padding: 16px 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Grid Kuliner & Transport di Desktop */
+  .kuliner-grid, .transport-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Bilah Aksi Bawah Desktop (#nav) Melebar Sesuai Kontainer 920px */
+  #nav {
+    max-width: 920px !important;
+    padding: 16px 32px 24px !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-left: 1px solid #E4DCD0 !important;
+    border-right: 1px solid #E4DCD0 !important;
+  }
+  #btn-back {
+    padding: 13px 26px !important;
+    font-size: 14px !important;
+  }
+  #btn-next {
+    padding: 14px 36px !important;
+    font-size: 14.5px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Di Layar Monitor Lebar / Full HD, Grid Destinasi Jadi 4 Kolom Mewah */
+  #app {
+    max-width: 1020px !important;
+  }
+  #nav {
+    max-width: 1020px !important;
+  }
+  .dest-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
 </style>
 
 <!-- =====================================================================
@@ -6729,6 +7251,180 @@ input::placeholder {
   color: #9E9689 !important;
   box-shadow: none !important;
   cursor: not-allowed !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HIGH-CONTRAST TYPOGRAPHY & RESPONSIVE DESKTOP LAYOUT (WANDR)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. PEMBASMI TEKS PUTIH DI ATAS KANVAS WARM SAND (KONTRAST TINGGI WCAG AAA) */
+#header .logo-text, .logo-text {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* Judul Langkah & Deskripsi (Pilih Destinasi, Isi wisata yang kamu mau...) */
+#content h2, #content .step-heading, #content .step-title, #content h3, .step-title {
+  color: #1C251E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+#content p, #content .step-sub, #content .step-desc, #content .step-instruction, .step-desc {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Label POPULER & Ketuk untuk pilih... */
+.field-label, .sec-label, .populer-title, [class*="label"], [class*="subtext"] {
+  color: #5A544C !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Input Pencarian Destinasi */
+.search-dest-wrap input, .search-box input, input[type="text"] {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+input::placeholder {
+  color: #8C8477 !important;
+}
+
+/* Kartu Destinasi (Teks di dalam kartu porselen) */
+.dest-item, .dest-card {
+  color: #1C251E !important;
+  background: #FFFDF9 !important;
+}
+.dest-item .dest-name, .dest-card .dest-name, .dest-title {
+  color: #1C251E !important;
+  font-weight: 700 !important;
+}
+.dest-item .dest-sub, .dest-card .dest-meta, .dest-sub {
+  color: #6E685F !important;
+}
+
+/* Tombol Lihat Semua */
+.see-all-btn, [class*="see-all"], .link-text {
+  color: #C58E4B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* 2. MODE DESKTOP ADAPTIF & ELEGAN (@media min-width: 768px) */
+@media (min-width: 768px) {
+  /* Di Desktop, kontainer tidak lagi kejepit kurus 480px, tapi melebar proporsional ke 920px */
+  #app {
+    max-width: 920px !important;
+    margin: 20px auto !important;
+    border-radius: 28px !important;
+    border: 1px solid #E4DCD0 !important;
+    box-shadow: 0 16px 50px rgba(40, 30, 15, 0.08) !important;
+    padding-bottom: 110px !important;
+    overflow: hidden !important;
+  }
+
+  /* Header Desktop yang Lega */
+  #header {
+    padding: 20px 32px !important;
+  }
+  .logo-text {
+    font-size: 22px !important;
+  }
+
+  /* Stepper Bar Melebar Rapi di Desktop */
+  #progress-area {
+    padding: 14px 32px !important;
+  }
+  .step-labels {
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+  .step-label {
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+  }
+
+  /* Konten Tengah Desktop */
+  #content-wrap {
+    padding: 20px 32px !important;
+  }
+
+  /* Hero Card Desktop */
+  .hero-wrap {
+    padding: 36px 40px !important;
+    margin: 10px 0 24px !important;
+    border-radius: 28px !important;
+  }
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-sub {
+    font-size: 15px !important;
+    max-width: 600px !important;
+  }
+  .hero-cta {
+    width: auto !important;
+    display: inline-flex !important;
+    padding: 14px 36px !important;
+    font-size: 15px !important;
+  }
+
+  /* Grid Destinasi di Desktop Menjadi 3 Kolom Elegan (Bukan Kejepit 2 Kolom!) */
+  .dest-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+  .dest-item, .dest-card {
+    padding: 16px 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Grid Kuliner & Transport di Desktop */
+  .kuliner-grid, .transport-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Bilah Aksi Bawah Desktop (#nav) Melebar Sesuai Kontainer 920px */
+  #nav {
+    max-width: 920px !important;
+    padding: 16px 32px 24px !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-left: 1px solid #E4DCD0 !important;
+    border-right: 1px solid #E4DCD0 !important;
+  }
+  #btn-back {
+    padding: 13px 26px !important;
+    font-size: 14px !important;
+  }
+  #btn-next {
+    padding: 14px 36px !important;
+    font-size: 14.5px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Di Layar Monitor Lebar / Full HD, Grid Destinasi Jadi 4 Kolom Mewah */
+  #app {
+    max-width: 1020px !important;
+  }
+  #nav {
+    max-width: 1020px !important;
+  }
+  .dest-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
 }
 
 </style>
