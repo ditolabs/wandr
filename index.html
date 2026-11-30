@@ -2,7 +2,7 @@
 <html lang="id" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wandr — Buat Itinerary Banyuwangi</title>
   <meta name="description" content="Generate itinerary perjalanan Banyuwangi secara otomatis.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2208,6 +2208,47 @@ input::placeholder {
   }
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   UNSLOP-ANYTHING APPLIED RULES (PROFESSIONAL DESIGN SYSTEM HYGIENE)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Aksesibilitas Fokus (Ganti outline:none dengan :focus-visible berkelas) */
+:focus-visible {
+  outline: 2px solid #DCA564 !important;
+  outline-offset: 2px !important;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid #1C251E !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Bersihkan Bayangan Berpendar / Neon Glow (Ganti Bayangan Netral Berlapis Alami) */
+.hero-cta, #btn-next, .btn-primary, .btn-next {
+  box-shadow: 0 2px 6px rgba(28, 37, 30, 0.12), 0 8px 20px rgba(28, 37, 30, 0.14) !important;
+}
+.dest-card.selected, .dest-item.selected, .selectable-card.selected {
+  box-shadow: 0 4px 16px rgba(40, 30, 15, 0.10) !important;
+}
+
+/* 3. Bersihkan Hover Scale yang Bikin UI Loncat-Loncat */
+.dest-card:hover, .dest-item:hover, .selectable-card:hover {
+  transform: none !important;
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+}
+
+/* 4. Normalisasi Tipografi ALL-CAPS Berlebihan (Tracked Caps) */
+.logo-badge, .dest-cat, .card-meta, .s0-eyebrow {
+  letter-spacing: 0.04em !important;
+}
+
+/* 5. Kurangi Efek Glassmorphism Berlebihan */
+#nav {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
 </style>
 
 
@@ -3403,6 +3444,47 @@ input::placeholder {
   }
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   UNSLOP-ANYTHING APPLIED RULES (PROFESSIONAL DESIGN SYSTEM HYGIENE)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Aksesibilitas Fokus (Ganti outline:none dengan :focus-visible berkelas) */
+:focus-visible {
+  outline: 2px solid #DCA564 !important;
+  outline-offset: 2px !important;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid #1C251E !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Bersihkan Bayangan Berpendar / Neon Glow (Ganti Bayangan Netral Berlapis Alami) */
+.hero-cta, #btn-next, .btn-primary, .btn-next {
+  box-shadow: 0 2px 6px rgba(28, 37, 30, 0.12), 0 8px 20px rgba(28, 37, 30, 0.14) !important;
+}
+.dest-card.selected, .dest-item.selected, .selectable-card.selected {
+  box-shadow: 0 4px 16px rgba(40, 30, 15, 0.10) !important;
+}
+
+/* 3. Bersihkan Hover Scale yang Bikin UI Loncat-Loncat */
+.dest-card:hover, .dest-item:hover, .selectable-card:hover {
+  transform: none !important;
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+}
+
+/* 4. Normalisasi Tipografi ALL-CAPS Berlebihan (Tracked Caps) */
+.logo-badge, .dest-cat, .card-meta, .s0-eyebrow {
+  letter-spacing: 0.04em !important;
+}
+
+/* 5. Kurangi Efek Glassmorphism Berlebihan */
+#nav {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
 </style>
 
 </head>
@@ -3420,12 +3502,12 @@ input::placeholder {
       <div style="margin-bottom:16px">
         <label style="display:block;font-size:10px;font-weight:600;color:#888;margin-bottom:6px;letter-spacing:.14em;text-transform:uppercase">Email</label>
         <input type="email" id="loginEmail" placeholder="email@admin.com"
-          style="width:100%;padding:10px 12px;background:#f4f2ee;border:1.5px solid #e0dbd4;border-radius:8px;font-size:14px;outline:none;font-family:'Inter',sans-serif;color:#2d2d2d;direction:ltr;text-align:left;transition:border-color .2s">
+          style="width:100%;padding:10px 12px;background:#f4f2ee;border:1.5px solid #e0dbd4;border-radius:8px;font-size:14px;outline:none;font-family:'Inter',sans-serif;color:#2d2d2d;direction:ltr;text-align:left;transition:border-color .2s" aria-label="email@admin.com">
       </div>
       <div style="margin-bottom:20px">
         <label style="display:block;font-size:10px;font-weight:600;color:#888;margin-bottom:6px;letter-spacing:.14em;text-transform:uppercase">Password</label>
         <input type="password" id="loginPass" placeholder="••••••••"
-          style="width:100%;padding:10px 12px;background:#f4f2ee;border:1.5px solid #e0dbd4;border-radius:8px;font-size:14px;outline:none;font-family:'Inter',sans-serif;color:#2d2d2d;direction:ltr;text-align:left;transition:border-color .2s">
+          style="width:100%;padding:10px 12px;background:#f4f2ee;border:1.5px solid #e0dbd4;border-radius:8px;font-size:14px;outline:none;font-family:'Inter',sans-serif;color:#2d2d2d;direction:ltr;text-align:left;transition:border-color .2s" aria-label="••••••••">
       </div>
       <button id="btnDoLogin" style="width:100%;padding:12px;background:linear-gradient(135deg,#E94560,#d63250);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.04em;border-radius:24px;box-shadow:0 4px 12px rgba(233,69,96,.3);transition:all .2s">Masuk</button>
       <p id="loginErr" style="display:none;font-size:11px;color:#E94560;margin-top:10px;text-align:center;line-height:1.5"></p>
@@ -4521,7 +4603,7 @@ function renderStepDest() {
     <div class="s0-search-compact-wrap">
       <span class="s0-sc-icon">🔍</span>
       <input type="text" id="dest-input" dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
-        value="${esc(S.destInput)}" placeholder="Cari destinasi lain, mis. Pulau Merah, Teluk Hijau…">
+        value="${esc(S.destInput)}" placeholder="Cari destinasi lain, mis. Pulau Merah, Teluk Hijau…" aria-label="Cari destinasi lain, mis. Pulau Merah, Teluk Hijau…">
       ${S.destInput?`<span id="btn-clear-input" class="s0-sc-clear">✕</span>`:''}
     </div>
     ${query?'':'<p class="s0-search-caption">atau pilih langsung dari populer di bawah, ketuk tinggal pilih, bisa lebih dari satu tempat</p>'}
@@ -4588,7 +4670,7 @@ function renderStepKuliner() {
       <div class="s0-search-compact-wrap">
         <span class="s0-sc-icon">🍴</span>
         <input type="text" id="input-kuliner-custom" dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
-          placeholder="Sego Tempong Mbok Wah…" value="${esc(S.kulinerCustom)}">
+          placeholder="Sego Tempong Mbok Wah…" value="${esc(S.kulinerCustom)}" aria-label="Sego Tempong Mbok Wah…">
       </div>
       <div id="kuliner-suggest-list">${kulinerSuggestRowsHtml(computeKulinerSuggestions(S.kulinerCustom), S.kulinerCustom)}</div>
     </div>
@@ -4635,7 +4717,7 @@ function renderStep1() {
       </select>
       <span class="select-arrow">▾</span>
     </div>
-    ${S.kotaAsal==='Lainnya' ? `<input type="text" id="input-kota-custom" dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Tulis kota asal…" value="${esc(S.kotaAsalCustom)}" style="margin-bottom:22px">` : ''}
+    ${S.kotaAsal==='Lainnya' ? `<input type="text" id="input-kota-custom" dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Tulis kota asal…" value="${esc(S.kotaAsalCustom)}" style="margin-bottom:22px" aria-label="Tulis kota asal…">` : ''}
 
     <div class="s0-eyebrow">Naik apa?</div>
     ${transCard('pribadi_mobil','🚗','Mobil Pribadi','Perjalanan fleksibel & santai',['AC','nyaman'])}
@@ -4775,7 +4857,7 @@ function renderStep2() {
         dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
         placeholder="Cari nama penginapan…"
         value="${esc(hotelQuery)}"
-        style="padding-right:22px">
+        style="padding-right:22px" aria-label="Cari nama penginapan…">
       ${hotelQuery ? `<span id="btn-clear-hotel" class="s0-search-clear" style="right:2px">✕</span>` : ''}
       <div class="autocomplete-dropdown" id="hotel-autocomplete" style="${hotelQuery.length>=1?'display:block':'display:none'}">
         ${filteredHotels.length > 0
@@ -4814,7 +4896,7 @@ function renderStep2() {
       <input type="text" id="input-penginapan-custom"
         dir="ltr" lang="en" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
         placeholder="Aston Banyuwangi, Ketapang Indah Hotel…"
-        value="${esc(S.penginapanCustom)}">
+        value="${esc(S.penginapanCustom)}" aria-label="Aston Banyuwangi, Ketapang Indah Hotel…">
     </div>`;
 
   return `
@@ -6367,6 +6449,47 @@ input::placeholder {
   }
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   UNSLOP-ANYTHING APPLIED RULES (PROFESSIONAL DESIGN SYSTEM HYGIENE)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Aksesibilitas Fokus (Ganti outline:none dengan :focus-visible berkelas) */
+:focus-visible {
+  outline: 2px solid #DCA564 !important;
+  outline-offset: 2px !important;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid #1C251E !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Bersihkan Bayangan Berpendar / Neon Glow (Ganti Bayangan Netral Berlapis Alami) */
+.hero-cta, #btn-next, .btn-primary, .btn-next {
+  box-shadow: 0 2px 6px rgba(28, 37, 30, 0.12), 0 8px 20px rgba(28, 37, 30, 0.14) !important;
+}
+.dest-card.selected, .dest-item.selected, .selectable-card.selected {
+  box-shadow: 0 4px 16px rgba(40, 30, 15, 0.10) !important;
+}
+
+/* 3. Bersihkan Hover Scale yang Bikin UI Loncat-Loncat */
+.dest-card:hover, .dest-item:hover, .selectable-card:hover {
+  transform: none !important;
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+}
+
+/* 4. Normalisasi Tipografi ALL-CAPS Berlebihan (Tracked Caps) */
+.logo-badge, .dest-cat, .card-meta, .s0-eyebrow {
+  letter-spacing: 0.04em !important;
+}
+
+/* 5. Kurangi Efek Glassmorphism Berlebihan */
+#nav {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
 </style>
 
 <!-- =====================================================================
@@ -7559,6 +7682,47 @@ input::placeholder {
   #app {
     padding-bottom: 30px !important;
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   UNSLOP-ANYTHING APPLIED RULES (PROFESSIONAL DESIGN SYSTEM HYGIENE)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Aksesibilitas Fokus (Ganti outline:none dengan :focus-visible berkelas) */
+:focus-visible {
+  outline: 2px solid #DCA564 !important;
+  outline-offset: 2px !important;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid #1C251E !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Bersihkan Bayangan Berpendar / Neon Glow (Ganti Bayangan Netral Berlapis Alami) */
+.hero-cta, #btn-next, .btn-primary, .btn-next {
+  box-shadow: 0 2px 6px rgba(28, 37, 30, 0.12), 0 8px 20px rgba(28, 37, 30, 0.14) !important;
+}
+.dest-card.selected, .dest-item.selected, .selectable-card.selected {
+  box-shadow: 0 4px 16px rgba(40, 30, 15, 0.10) !important;
+}
+
+/* 3. Bersihkan Hover Scale yang Bikin UI Loncat-Loncat */
+.dest-card:hover, .dest-item:hover, .selectable-card:hover {
+  transform: none !important;
+  border-color: #DCA564 !important;
+  background: #FFFDF9 !important;
+}
+
+/* 4. Normalisasi Tipografi ALL-CAPS Berlebihan (Tracked Caps) */
+.logo-badge, .dest-cat, .card-meta, .s0-eyebrow {
+  letter-spacing: 0.04em !important;
+}
+
+/* 5. Kurangi Efek Glassmorphism Berlebihan */
+#nav {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 </style>
